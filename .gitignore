@@ -51,3 +51,29 @@ package.json
 /man/
 /share/
 /src/
+
+# standalone-pos — undo Odoo-centric ignores for this app tree
+!standalone-pos/**/package.json
+!standalone-pos/**/tsconfig.json
+!standalone-pos/**/jsconfig.json
+!standalone-pos/**/.env.sample
+!standalone-pos/**/.gitattributes
+!standalone-pos/**/.cta.json
+!standalone-pos/**/.cursorrules
+!standalone-pos/**/.prettierignore
+!standalone-pos/**/.python-version
+!standalone-pos/**/.vscode/
+!standalone-pos/**/.vscode/**
+
+# standalone-pos — local secrets, deps, and build output
+standalone-pos/**/.env
+standalone-pos/**/.env.local
+standalone-pos/**/.venv/
+standalone-pos/**/node_modules/
+standalone-pos/**/dist/
+standalone-pos/**/.tanstack/
+standalone-pos/**/__pycache__/
+standalone-pos/**/.pytest_cache/
+standalone-pos/**/.ruff_cache/
+standalone-pos/**/.mypy_cache/
+standalone-pos/**/*.egg-info/
