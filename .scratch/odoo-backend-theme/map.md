@@ -43,7 +43,7 @@ A handoffable Odoo 19 Community **Tweak** (Backend Theme) product spec: one poli
 
 ## Not yet specified
 
-_(empty — decision frontier clear for Destination; next step is handoffable `spec.md` / implementation)_
+_(empty — decision frontier clear. Spec: [spec.md](spec.md). Build tickets: [tickets/01–09](tickets/) (`ready-for-agent`). Frontier: start [01](tickets/01-tweak-scaffold-corporate-modern.md) with `/implement`.)_
 
 ## Out of scope
 
