@@ -1,7 +1,7 @@
 import json
 from uuid import uuid4
 
-from odoo.tests import HttpCase, tagged
+from odoo.tests import HttpCase, tagged, new_test_user
 
 
 @tagged("post_install", "-at_install")
@@ -23,6 +23,23 @@ class TestTweakAppsSidebarPref(HttpCase):
         user.tweak_apps_sidebar_mode = "hidden"
         self.assertEqual(user.tweak_apps_sidebar_mode, "hidden")
         user.tweak_apps_sidebar_mode = "expanded"
+        self.assertEqual(user.tweak_apps_sidebar_mode, "expanded")
+
+    def test_non_admin_can_write_own_apps_sidebar_mode(self):
+        """Preferences self-edit must work without sudo (SELF_* fields)."""
+        user = new_test_user(
+            self.env,
+            "sidebar_self_write",
+            password="sidebar",
+            groups="base.group_user",
+        )
+        self.assertIn("tweak_apps_sidebar_mode", user.SELF_WRITEABLE_FIELDS)
+        self.assertIn("tweak_apps_sidebar_mode", user.SELF_READABLE_FIELDS)
+        user.with_user(user).write({"tweak_apps_sidebar_mode": "collapsed"})
+        self.assertEqual(user.tweak_apps_sidebar_mode, "collapsed")
+        user.with_user(user).write({"tweak_apps_sidebar_mode": "hidden"})
+        self.assertEqual(user.tweak_apps_sidebar_mode, "hidden")
+        user.with_user(user).write({"tweak_apps_sidebar_mode": "expanded"})
         self.assertEqual(user.tweak_apps_sidebar_mode, "expanded")
 
     def test_session_info_exposes_apps_sidebar_mode(self):
