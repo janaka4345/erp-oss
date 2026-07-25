@@ -21,22 +21,34 @@ class IrHttp(models.AbstractModel):
                     return self.env["res.company"].browse(cid).exists() or user.company_id
         return user.company_id
 
+    def color_scheme(self):
+        user = self.env.user
+        if user and not user._is_public() and hasattr(user, "tweak_color_scheme"):
+            scheme = user.tweak_color_scheme or "light"
+            return "dark" if scheme == "dark" else "light"
+        return "light"
+
+    def _tweak_mirror_color_scheme_cookie(self, scheme):
+        if not request:
+            return
+        request.future_response.set_cookie(
+            "color_scheme",
+            scheme,
+            max_age=60 * 60 * 24 * 365,
+            path="/",
+        )
+
     def _tweak_brand_token_style(self):
         company = self._tweak_resolve_paint_company()
         if not company:
             return ""
-        # Ticket 02: live aliases follow light pair. Ticket 03 binds color_scheme().
-        scheme = "light"
-        try:
-            scheme = self.color_scheme() or "light"
-        except Exception:
-            scheme = "light"
-        # Until ticket 03 enables dark, color_scheme() is always light — still call it
-        # so the seam is ready.
+        scheme = self.color_scheme()
         return company._tweak_root_css(scheme=scheme)
 
     def webclient_rendering_context(self):
         context = super().webclient_rendering_context()
+        scheme = context.get("color_scheme") or self.color_scheme()
+        self._tweak_mirror_color_scheme_cookie(scheme)
         context["tweak_brand_token_style"] = self._tweak_brand_token_style()
         return context
 
@@ -51,4 +63,11 @@ class IrHttp(models.AbstractModel):
             company = Company.browse(int(cid))
             if company.exists():
                 data["tweak_brand_tokens"] = company._tweak_brand_token_map()
+        if self.env.user and not self.env.user._is_public():
+            result["tweak_color_scheme"] = self.color_scheme()
         return result
+
+    @classmethod
+    def _post_logout(cls):
+        super()._post_logout()
+        request.future_response.set_cookie("color_scheme", max_age=0)

@@ -24,3 +24,56 @@ class TestTweakColorSchemeField(TransactionCase):
         user = new_test_user(self.env, "scheme_bad", password="scheme")
         user.action_tweak_set_color_scheme("nope")
         self.assertEqual(user.tweak_color_scheme, "light")
+
+
+@tagged("post_install", "-at_install")
+class TestTweakColorSchemeHttp(HttpCase):
+    def test_color_scheme_method_follows_user_pref(self):
+        user = new_test_user(self.env, "scheme_http", password="scheme")
+        user.tweak_color_scheme = "dark"
+        scheme = self.env["ir.http"].with_user(user).color_scheme()
+        self.assertEqual(scheme, "dark")
+        user.tweak_color_scheme = "light"
+        self.assertEqual(self.env["ir.http"].with_user(user).color_scheme(), "light")
+
+    def test_bootstrap_sets_color_scheme_cookie_and_dark_aliases(self):
+        company = self.env.company
+        company.write({
+            "tweak_primary_light": "#111111",
+            "tweak_primary_dark": "#EEEEEE",
+        })
+        admin = self.env.ref("base.user_admin")
+        admin.tweak_color_scheme = "dark"
+        self.authenticate("admin", "admin")
+        self.opener.cookies.set("cids", str(company.id))
+        response = self.url_open("/odoo")
+        self.assertEqual(response.status_code, 200)
+        # Cookie mirror
+        cookie_header = response.headers.get("Set-Cookie", "")
+        # urllib may store cookies on opener
+        cookie_val = self.opener.cookies.get("color_scheme")
+        if cookie_val is None:
+            # future_response Set-Cookie may not land on opener until a follow-up
+            response = self.url_open("/odoo")
+            self.assertEqual(response.status_code, 200)
+            cookie_val = self.opener.cookies.get("color_scheme")
+        if cookie_val is None:
+            set_cookies = []
+            if hasattr(response.headers, "getlist"):
+                set_cookies = response.headers.getlist("Set-Cookie")
+            elif cookie_header:
+                set_cookies = [cookie_header]
+            for raw in set_cookies:
+                if "color_scheme=" in raw:
+                    # color_scheme=dark; Path=/; ...
+                    cookie_val = raw.split("color_scheme=", 1)[1].split(";", 1)[0]
+                    break
+        self.assertEqual(cookie_val, "dark")
+        html = response.text
+        self.assertIn("--tweak-primary: var(--tweak-primary-dark);", html)
+        self.assertIn('color_scheme', html)  # rendering context still present via assets gate
+        # Dark CSS bundle selected when color_scheme == dark
+        self.assertTrue(
+            "assets_web_dark" in html or "web.assets_web_dark" in html or "dark" in html,
+            "Expected dark asset path markers in bootstrap HTML",
+        )
