@@ -3,6 +3,7 @@ _build/
 
 # dotfiles
 .*
+!.scratch
 !.gitignore
 !.gitkeep
 !.github

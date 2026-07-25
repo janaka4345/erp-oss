@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PROTOTYPE — Theme Settings Preview visual acceptance</title>
+  <!--
+    Question: What does “done” look like for the Theme Settings Preview miniature
+    (Home + In-app, Light|Dark, sticky-rail chrome) against locked Operator console /
+    Soft SaaS dock — enough to judge draft Company Theme edits before OWL embed?
+
+    Subject: Tweak Theme Settings — company admins tuning Brand Tokens.
+    Job: see whether draft edits read clearly in the Home / In-app miniature before Save.
+
+    Product-locked (issue 17): embedded mock; Home|In-app (default In-app); In-app =
+    Soft SaaS + thin screen.png vernacular stub (always Expanded); preview-only
+    Light|Dark; sticky right rail / narrow collapse; draft-bound.
+
+    Plan → critique: variants disagree on preview-rail chrome framing, not on the
+    locked shell languages inside the miniature. Dropped three near-identical
+    “white card + purple pills” rails. Signature risk per variant:
+      A Specimen well — dark lab bezel + mono HUD (operator vernacular on the rail)
+      B Soft dock card — Surface continuity with Soft SaaS (quiet SaaS framing)
+      C Draft stamp board — paper clipboard + LIVE DRAFT stamp (save-bound metaphor)
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Session chrome (live Settings) — fixed, not draft-driven */
+      --session-ink: #1E293B;
+      --session-paper: #F8FAFC;
+      --session-panel: #FFFFFF;
+      --session-signal: #6366F1;
+      --session-hairline: #D1D5DB;
+      --session-muted: #6B7280;
+      --session-sidebar: #F3F4F6;
+      --font-ui: Inter, system-ui, sans-serif;
+      --font-tag: "JetBrains Mono", ui-monospace, monospace;
+      --font-serif: Merriweather, Georgia, serif;
+      --rail-w: 50dvw;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: var(--font-ui);
+      color: var(--session-ink);
+      background: #0f172a;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--session-signal);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    .proto-banner {
+      position: fixed;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      padding: 4px 12px;
+      font-family: var(--font-tag);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: #f59e0b;
+      color: #111;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* ── Host: fake Settings shell ── */
+    .host {
+      display: none;
+      min-height: 100vh;
+      background: var(--session-paper);
+      padding-bottom: 88px;
+    }
+    .host.is-active { display: block; }
+
+    .host-nav {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: var(--session-panel);
+      border-bottom: 1px solid var(--session-hairline);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .host-nav .product {
+      color: var(--session-signal);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .host-nav .crumbs {
+      font-size: 13px;
+      color: var(--session-muted);
+    }
+    .host-nav .crumbs strong { color: var(--session-ink); font-weight: 600; }
+    .host-nav .systray {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-family: var(--font-tag);
+      font-size: 11px;
+      color: var(--session-muted);
+    }
+    .avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #c7d2fe; color: #312e81;
+      display: grid; place-items: center;
+      font-size: 11px; font-weight: 700;
+    }
+
+    .settings-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--rail-w);
+      gap: 0;
+      max-width: 1440px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .form-col {
+      padding: 24px 28px 48px;
+      min-width: 0;
+    }
+    .form-col h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .form-lede {
+      margin: 0 0 28px;
+      font-size: 13px;
+      color: var(--session-muted);
+      max-width: 52ch;
+    }
+
+    .section {
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--session-hairline);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-tag);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--session-muted);
+    }
+    .section-head .reset {
+      appearance: none;
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: var(--session-signal);
+      font-weight: 600;
+      padding: 0;
+    }
+    .section-head .reset:hover { text-decoration: underline; }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .field-row label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .field-row .hint {
+      grid-column: 2;
+      margin: -6px 0 8px;
+      font-size: 11px;
+      color: var(--session-muted);
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      background: var(--session-panel);
+      border: 1px solid var(--session-hairline);
+      border-radius: 8px;
+    }
+    .swatch span {
+      font-family: var(--font-tag);
+      font-size: 10px;
+      color: var(--session-muted);
+      min-width: 32px;
+    }
+    .swatch input[type="color"] {
+      width: 28px; height: 28px;
+      padding: 0; border: none;
+      background: none; cursor: pointer;
+    }
+    .swatch input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-family: var(--font-tag);
+      font-size: 12px;
+    }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--session-hairline);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--session-panel);
+    }
+    .seg button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--session-muted);
+    }
+    .seg button.is-on {
+      background: var(--session-signal);
+      color: #fff;
+    }
+    .seg button + button { border-left: 1px solid var(--session-hairline); }
+    .seg button.is-on + button,
+    .seg button + button.is-on { border-left-color: transparent; }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .range-row input[type="range"] { flex: 1; }
+    .range-row .val {
+      font-family: var(--font-tag);
+      font-size: 12px;
+      min-width: 40px;
+      text-align: right;
+    }
+
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--session-hairline);
+      border-radius: 8px;
+      background: var(--session-panel);
+      font-size: 13px;
+    }
+
+    .file-stub {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px dashed var(--session-hairline);
+      border-radius: 8px;
+      background: var(--session-panel);
+      font-size: 12px;
+      color: var(--session-muted);
+    }
+    .file-stub .mark {
+      width: 32px; height: 32px;
+      border-radius: 6px;
+      background: var(--session-sidebar);
+      display: grid; place-items: center;
+      font-family: var(--font-tag);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--session-signal);
+    }
+
+    .save-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .save-bar button {
+      appearance: none;
+      border: 1px solid var(--session-hairline);
+      background: var(--session-panel);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .save-bar .primary {
+      background: var(--session-signal);
+      border-color: var(--session-signal);
+      color: #fff;
+    }
+
+    /* ── Preview rail (shared structure; chrome differs per variant) ── */
+    .rail {
+      position: sticky;
+      top: 48px;
+      height: calc(100vh - 48px);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 30;
+    }
+    .rail-collapse-btn {
+      display: none;
+      appearance: none;
+      border: 1px solid var(--session-hairline);
+      background: var(--session-panel);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+    .rail.is-collapsed .rail-body { display: none; }
+    .rail-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .preview-controls .seg button { padding: 6px 10px; font-size: 11px; }
+
+    .viewport {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Draft tokens live on .mock — session chrome stays fixed */
+    .mock {
+      --ink: #1E293B;
+      --paper: #F8FAFC;
+      --panel: #FFFFFF;
+      --signal: #6366F1;
+      --brand: #6366F1;
+      --danger: #EF4444;
+      --hairline: #D1D5DB;
+      --muted: #6B7280;
+      --sidebar: #F3F4F6;
+      --radius: 8px;
+      --space: 16px;
+      --font-sans: Inter, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+      transform-origin: top left;
+    }
+    .mock.is-dark {
+      --ink: #E2E8F0;
+      --paper: #1E293B;
+      --panel: #334155;
+      --signal: #818CF8;
+      --brand: #818CF8;
+      --danger: #F87171;
+      --hairline: #475569;
+      --muted: #94A3B8;
+      --sidebar: #0F172A;
+    }
+
+    .mock-scene { display: none; height: 100%; }
+    .mock-scene.is-on { display: block; }
+
+    /* Soft SaaS miniature (always Expanded) */
+    .mock-inapp {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      grid-template-rows: 28px 24px 1fr;
+      grid-template-areas:
+        "side nav"
+        "side cp"
+        "side main";
+      height: 100%;
+      font-size: 9px;
+    }
+    .mock-inapp .side {
+      grid-area: side;
+      background: linear-gradient(180deg, var(--sidebar) 0%, color-mix(in srgb, var(--sidebar) 85%, var(--hairline)) 100%);
+      border-right: 1px solid var(--hairline);
+      padding: 6px 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mock-inapp .side-brand {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 4px 8px;
+      margin-bottom: 4px;
+    }
+    .mock-inapp .logo {
+      width: 16px; height: 16px;
+      border-radius: 3px;
+      border: 1.5px solid var(--signal);
+      display: grid; place-items: center;
+      font-family: var(--font-mono);
+      font-size: 7px;
+      font-weight: 700;
+      color: var(--signal);
+      flex-shrink: 0;
+    }
+    .mock-inapp .side-brand .name {
+      font-weight: 700;
+      font-size: 8px;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mock-inapp .side-brand .plan {
+      font-size: 6px;
+      color: var(--muted);
+    }
+    .mock-inapp .section {
+      font-family: var(--font-mono);
+      font-size: 6px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 4px 2px;
+      margin: 0;
+      border: none;
+    }
+    .mock-inapp .app {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 5px;
+      border-radius: calc(var(--radius) * 0.75);
+      color: var(--muted);
+    }
+    .mock-inapp .app.is-on {
+      background: var(--signal);
+      color: #fff;
+    }
+    .mock-inapp .app .g {
+      width: 12px; height: 12px;
+      border-radius: 3px;
+      background: color-mix(in srgb, currentColor 22%, transparent);
+      display: grid; place-items: center;
+      font-size: 7px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .mock-inapp .app.is-on .g { background: rgba(255,255,255,0.22); }
+    .mock-inapp .app-label {
+      font-size: 8px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mock-inapp .foot {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mock-inapp .foot span {
+      font-size: 7px;
+      color: var(--muted);
+      padding: 3px 5px;
+    }
+    .mock-inapp .nav {
+      grid-area: nav;
+      background: var(--panel);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      gap: 8px;
+    }
+    .mock-inapp .nav .product {
+      color: var(--signal);
+      font-weight: 700;
+      font-size: 9px;
+    }
+    .mock-inapp .nav .tab {
+      font-size: 8px;
+      color: var(--muted);
+      padding-bottom: 1px;
+    }
+    .mock-inapp .nav .tab.is-on {
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--signal);
+      font-weight: 600;
+    }
+    .mock-inapp .nav .search {
+      margin-left: auto;
+      width: 72px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--sidebar);
+      border: 1px solid var(--hairline);
+    }
+    .mock-inapp .cp {
+      grid-area: cp;
+      background: var(--panel);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      gap: 6px;
+      font-size: 8px;
+    }
+    .mock-inapp .cp .crumbs { color: var(--muted); }
+    .mock-inapp .cp .crumbs strong { color: var(--ink); }
+    .mock-inapp .cp .actions { margin-left: auto; display: flex; gap: 4px; }
+    .mock-inapp .cp .btn {
+      padding: 2px 6px;
+      border-radius: calc(var(--radius) * 0.6);
+      border: 1px solid var(--hairline);
+      background: var(--panel);
+      font-size: 7px;
+    }
+    .mock-inapp .cp .btn.primary {
+      background: var(--signal);
+      border-color: var(--signal);
+      color: #fff;
+    }
+    .mock-inapp .main {
+      grid-area: main;
+      background: var(--paper);
+      padding: calc(var(--space) * 0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    /* thin screen.png vernacular stub — metric strip + list + primary */
+    .stub-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .stub-metric {
+      background: var(--panel);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 6px 8px;
+    }
+    .stub-metric .lbl {
+      font-family: var(--font-mono);
+      font-size: 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .stub-metric .num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+    .stub-metric .delta {
+      font-size: 7px;
+      color: #16a34a;
+      font-weight: 600;
+    }
+    .stub-list {
+      flex: 1;
+      min-height: 0;
+      background: var(--panel);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .stub-list .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 8px;
+    }
+    .stub-list .row:last-child { border-bottom: none; }
+    .stub-list .row .amt {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .stub-list .row .neg { color: var(--ink); }
+    .stub-list .row .pos { color: #16a34a; }
+    .stub-cta {
+      align-self: flex-start;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      background: var(--signal);
+      color: #fff;
+      font-size: 8px;
+      font-weight: 600;
+      border: none;
+    }
+
+    /* Operator console miniature */
+    .mock-home {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+    }
+    .mock-home .topbar {
+      height: 26px;
+      background: var(--brand);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      font-size: 8px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .mock-home .topbar .sy {
+      font-family: var(--font-mono);
+      font-size: 7px;
+      opacity: 0.85;
+    }
+    .mock-home .home-body {
+      flex: 1;
+      min-height: 0;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--paper) 88%, transparent), var(--paper)),
+        var(--paper);
+    }
+    .mock-home .command {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px;
+      background: color-mix(in srgb, var(--panel) 72%, transparent);
+      border: 1px solid color-mix(in srgb, var(--hairline) 80%, transparent);
+      border-radius: calc(var(--radius) * 0.75);
+      backdrop-filter: blur(6px);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      color: var(--muted);
+    }
+    .mock-home .command .prompt { color: var(--signal); font-weight: 600; }
+    .mock-home .plaques {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      flex: 1;
+      align-content: start;
+    }
+    .mock-home .plaque {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--panel) 55%, transparent);
+      border: 1px solid color-mix(in srgb, var(--hairline) 70%, transparent);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      overflow: hidden;
+    }
+    .mock-home .plaque::before {
+      content: "";
+      position: absolute;
+      left: 6px; right: 6px; top: 0;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--signal);
+      opacity: 0.9;
+    }
+    .mock-home .plaque .g {
+      width: 16px; height: 16px;
+      border-radius: 4px;
+      display: grid; place-items: center;
+      color: #fff;
+      font-size: 8px;
+      font-weight: 700;
+    }
+    .mock-home .plaque .tag {
+      font-family: var(--font-mono);
+      font-size: 6px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    /* ═══════════ A: Specimen well ═══════════ */
+    #variant-A .rail {
+      background: #0B1220;
+      border-left: 1px solid #1e293b;
+    }
+    #variant-A .rail-caption {
+      font-family: var(--font-tag);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #variant-A .rail-caption .live {
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    #variant-A .rail-caption .live::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.25);
+    }
+    #variant-A .preview-controls .seg {
+      background: #111827;
+      border-color: #334155;
+    }
+    #variant-A .preview-controls .seg button {
+      color: #94a3b8;
+    }
+    #variant-A .preview-controls .seg button.is-on {
+      background: #334155;
+      color: #f8fafc;
+    }
+    #variant-A .preview-controls .seg button + button { border-left-color: #334155; }
+    #variant-A .bezel {
+      flex: 1;
+      min-height: 0;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+    #variant-A .bezel .viewport {
+      border-radius: 6px;
+      border: 1px solid #334155;
+    }
+    #variant-A .bezel-foot {
+      margin-top: 8px;
+      font-family: var(--font-tag);
+      font-size: 8px;
+      color: #475569;
+      letter-spacing: 0.04em;
+    }
+
+    /* ═══════════ B: Soft dock card ═══════════ */
+    #variant-B .rail {
+      background: var(--session-paper);
+      border-left: 1px solid var(--session-hairline);
+    }
+    #variant-B .card {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--session-panel);
+      border: 1px solid var(--session-hairline);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+    }
+    #variant-B .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    #variant-B .card-head h3 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    #variant-B .card-head .hint {
+      font-size: 11px;
+      color: var(--session-muted);
+    }
+    #variant-B .viewport {
+      border-radius: 8px;
+      border: 1px solid var(--session-hairline);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    /* ═══════════ C: Draft stamp board ═══════════ */
+    #variant-C .rail {
+      background: #F1EDE4;
+      border-left: 1px solid #D6D0C4;
+      padding-left: 28px;
+    }
+    #variant-C .clipboard {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #FFFEFA;
+      border: 1px solid #C9C2B4;
+      border-radius: 2px;
+      padding: 14px 12px 12px;
+      box-shadow: 2px 3px 0 #E8E2D6;
+      position: relative;
+    }
+    #variant-C .clipboard::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 14px;
+      background: #94A3B8;
+      border-radius: 3px;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,0.12);
+    }
+    #variant-C .stamp {
+      position: absolute;
+      top: 18px;
+      right: 10px;
+      font-family: var(--font-tag);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #DC2626;
+      border: 1.5px solid #DC2626;
+      padding: 3px 6px;
+      transform: rotate(8deg);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    #variant-C .edge-tabs {
+      position: absolute;
+      left: -22px;
+      top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    #variant-C .edge-tabs button {
+      appearance: none;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      border: 1px solid #C9C2B4;
+      border-right: none;
+      background: #E8E2D6;
+      color: #64748b;
+      font-family: var(--font-tag);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 10px 4px;
+      border-radius: 4px 0 0 4px;
+    }
+    #variant-C .edge-tabs button.is-on {
+      background: #FFFEFA;
+      color: var(--session-ink);
+    }
+    #variant-C .board-head {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      margin: 4px 0 0;
+      padding-right: 72px;
+    }
+    #variant-C .board-meta {
+      font-family: var(--font-tag);
+      font-size: 9px;
+      color: #78716c;
+      letter-spacing: 0.04em;
+    }
+    #variant-C .scheme-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+    #variant-C .viewport {
+      border: 1px solid #D6D0C4;
+      border-radius: 2px;
+      background: #fff;
+    }
+
+    /* Narrow: collapse rail above Save */
+    @media (max-width: 960px) {
+      .settings-layout {
+        grid-template-columns: 1fr;
+      }
+      .rail {
+        position: relative;
+        top: auto;
+        height: auto;
+        order: -1;
+        border-left: none !important;
+        border-bottom: 1px solid var(--session-hairline);
+        max-height: none;
+      }
+      .rail-collapse-btn { display: block; }
+      .rail .viewport { height: 280px; flex: none; }
+      #variant-A .bezel .viewport { height: 260px; }
+      #variant-C .rail { padding-left: 16px; }
+      #variant-C .edge-tabs {
+        position: static;
+        flex-direction: row;
+        writing-mode: horizontal-tb;
+        margin-bottom: 4px;
+      }
+      #variant-C .edge-tabs button {
+        writing-mode: horizontal-tb;
+        transform: none;
+        border: 1px solid #C9C2B4;
+        border-radius: 4px;
+        padding: 6px 10px;
+      }
+    }
+
+    /* Prototype switcher */
+    .switcher {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      background: #111827;
+      color: #f8fafc;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      font-family: var(--font-tag);
+      font-size: 12px;
+    }
+    .switcher button {
+      appearance: none;
+      border: none;
+      background: #1f2937;
+      color: #f8fafc;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-size: 14px;
+    }
+    .switcher .label {
+      padding: 0 12px;
+      white-space: nowrap;
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .switcher .keys { opacity: 0.45; font-size: 10px; }
+  </style>
+</head>
+<body>
+  <div class="proto-banner">PROTOTYPE — throwaway</div>
+
+  <!-- Shared form fields cloned into each host via JS? No — three hosts, shared draft state via JS -->
+
+  <div id="variant-A" class="host" data-name="Specimen well" aria-label="Variant A">
+    <header class="host-nav">
+      <div class="product">Tweak</div>
+      <div class="crumbs">Settings / <strong>Backend Theme</strong></div>
+      <div class="systray"><span>ADMIN</span><div class="avatar">JP</div></div>
+    </header>
+    <div class="settings-layout">
+      <div class="form-col" data-form></div>
+      <aside class="rail" data-rail>
+        <button type="button" class="rail-collapse-btn" data-collapse>Preview · hide</button>
+        <div class="rail-body">
+          <div class="rail-caption">
+            <span>Specimen · draft</span>
+            <span class="live">live</span>
+          </div>
+          <div class="preview-controls" data-controls></div>
+          <div class="bezel">
+            <div class="viewport" data-viewport></div>
+            <div class="bezel-foot">HOME | IN-APP · PREVIEW-ONLY SCHEME · NO SESSION PAINT</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="variant-B" class="host" data-name="Soft dock card" aria-label="Variant B">
+    <header class="host-nav">
+      <div class="product">Tweak</div>
+      <div class="crumbs">Settings / <strong>Backend Theme</strong></div>
+      <div class="systray"><span>ADMIN</span><div class="avatar">JP</div></div>
+    </header>
+    <div class="settings-layout">
+      <div class="form-col" data-form></div>
+      <aside class="rail" data-rail>
+        <button type="button" class="rail-collapse-btn" data-collapse>Preview · hide</button>
+        <div class="rail-body">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Preview</h3>
+                <div class="hint">Draft only — session shell unchanged</div>
+              </div>
+            </div>
+            <div class="preview-controls" data-controls></div>
+            <div class="viewport" data-viewport></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="variant-C" class="host" data-name="Draft stamp board" aria-label="Variant C">
+    <header class="host-nav">
+      <div class="product">Tweak</div>
+      <div class="crumbs">Settings / <strong>Backend Theme</strong></div>
+      <div class="systray"><span>ADMIN</span><div class="avatar">JP</div></div>
+    </header>
+    <div class="settings-layout">
+      <div class="form-col" data-form></div>
+      <aside class="rail" data-rail>
+        <button type="button" class="rail-collapse-btn" data-collapse>Preview · hide</button>
+        <div class="rail-body">
+          <div class="clipboard">
+            <div class="stamp">LIVE DRAFT</div>
+            <div class="edge-tabs" data-edge-tabs>
+              <button type="button" data-scene-btn="inapp" class="is-on">In-app</button>
+              <button type="button" data-scene-btn="home">Home</button>
+            </div>
+            <h3 class="board-head">Theme specimen</h3>
+            <div class="board-meta">COMPANY THEME · UNSAVED</div>
+            <div class="scheme-row preview-controls" data-controls-scheme></div>
+            <div class="viewport" data-viewport></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="switcher" role="navigation" aria-label="Prototype variants">
+    <button type="button" id="prev" aria-label="Previous variant">←</button>
+    <div class="label"><span id="variant-label">A — Specimen well</span><span class="keys"> · ← →</span></div>
+    <button type="button" id="next" aria-label="Next variant">→</button>
+  </div>
+
+  <template id="form-template">
+    <h1>Backend Theme</h1>
+    <p class="form-lede">Company Theme for the Settings company. Preview paints drafts only — Save applies per soft-apply rules.</p>
+
+    <section class="section" data-section="identity">
+      <div class="section-head">
+        <h2>Identity</h2>
+        <button type="button" class="reset" data-reset="images">Reset images</button>
+      </div>
+      <div class="field-row">
+        <label>Logo</label>
+        <div class="file-stub"><span class="mark">LG</span> YourCompany.png · core company logo</div>
+      </div>
+      <div class="field-row">
+        <label>Favicon</label>
+        <div class="file-stub"><span class="mark">ICO</span> favicon.ico</div>
+      </div>
+      <div class="field-row">
+        <label>Home background</label>
+        <div class="file-stub"><span class="mark">BG</span> Optional · paper default when empty</div>
+      </div>
+    </section>
+
+    <section class="section" data-section="colors">
+      <div class="section-head">
+        <h2>Colors</h2>
+        <button type="button" class="reset" data-reset="colors">Reset colors</button>
+      </div>
+      <div class="field-row" data-token="primary">
+        <label>Primary</label>
+        <div class="pair">
+          <div class="swatch"><span>Light</span><input type="color" data-k="primary.light" /><input type="text" data-hex="primary.light" maxlength="7" /></div>
+          <div class="swatch"><span>Dark</span><input type="color" data-k="primary.dark" /><input type="text" data-hex="primary.dark" maxlength="7" /></div>
+        </div>
+      </div>
+      <div class="field-row" data-token="brand">
+        <label>Navbar</label>
+        <div class="pair">
+          <div class="swatch"><span>Light</span><input type="color" data-k="brand.light" /><input type="text" data-hex="brand.light" maxlength="7" /></div>
+          <div class="swatch"><span>Dark</span><input type="color" data-k="brand.dark" /><input type="text" data-hex="brand.dark" maxlength="7" /></div>
+        </div>
+        <div class="hint">Token Brand — paints Home top bar &amp; accents</div>
+      </div>
+      <div class="field-row" data-token="destructive">
+        <label>Destructive</label>
+        <div class="pair">
+          <div class="swatch"><span>Light</span><input type="color" data-k="destructive.light" /><input type="text" data-hex="destructive.light" maxlength="7" /></div>
+          <div class="swatch"><span>Dark</span><input type="color" data-k="destructive.dark" /><input type="text" data-hex="destructive.dark" maxlength="7" /></div>
+        </div>
+      </div>
+      <div class="field-row" data-token="background">
+        <label>Page background</label>
+        <div class="pair">
+          <div class="swatch"><span>Light</span><input type="color" data-k="background.light" /><input type="text" data-hex="background.light" maxlength="7" /></div>
+          <div class="swatch"><span>Dark</span><input type="color" data-k="background.dark" /><input type="text" data-hex="background.dark" maxlength="7" /></div>
+        </div>
+      </div>
+      <div class="field-row" data-token="surface">
+        <label>Surface</label>
+        <div class="pair">
+          <div class="swatch"><span>Light</span><input type="color" data-k="surface.light" /><input type="text" data-hex="surface.light" maxlength="7" /></div>
+          <div class="swatch"><span>Dark</span><input type="color" data-k="surface.dark" /><input type="text" data-hex="surface.dark" maxlength="7" /></div>
+        </div>
+      </div>
+      <div class="field-row" data-token="foreground">
+        <label>Text</label>
+        <div class="pair">
+          <div class="swatch"><span>Light</span><input type="color" data-k="foreground.light" /><input type="text" data-hex="foreground.light" maxlength="7" /></div>
+          <div class="swatch"><span>Dark</span><input type="color" data-k="foreground.dark" /><input type="text" data-hex="foreground.dark" maxlength="7" /></div>
+        </div>
+      </div>
+      <div class="field-row" data-token="sidebar">
+        <label>Apps Sidebar</label>
+        <div class="pair">
+          <div class="swatch"><span>Light</span><input type="color" data-k="sidebar.light" /><input type="text" data-hex="sidebar.light" maxlength="7" /></div>
+          <div class="swatch"><span>Dark</span><input type="color" data-k="sidebar.dark" /><input type="text" data-hex="sidebar.dark" maxlength="7" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-section="typography">
+      <div class="section-head">
+        <h2>Typography</h2>
+      </div>
+      <div class="field-row">
+        <label>Sans</label>
+        <select data-font="sans">
+          <option>Inter</option>
+          <option>Source Sans 3</option>
+          <option>IBM Plex Sans</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label>Serif</label>
+        <select data-font="serif">
+          <option>Merriweather</option>
+          <option>Source Serif 4</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label>Mono</label>
+        <select data-font="mono">
+          <option>JetBrains Mono</option>
+          <option>IBM Plex Mono</option>
+          <option>Source Code Pro</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="section" data-section="layout">
+      <div class="section-head">
+        <h2>Layout</h2>
+        <button type="button" class="reset" data-reset="layout">Reset layout</button>
+      </div>
+      <div class="field-row">
+        <label>Density</label>
+        <div class="seg" data-density>
+          <button type="button" data-d="12">Compact</button>
+          <button type="button" data-d="16" class="is-on">Comfortable</button>
+          <button type="button" data-d="20">Spacious</button>
+        </div>
+      </div>
+      <div class="field-row">
+        <label>Corner radius</label>
+        <div class="range-row">
+          <input type="range" min="0" max="24" value="8" data-radius />
+          <span class="val" data-radius-val>8px</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="save-bar">
+      <button type="button" class="primary">Save</button>
+      <button type="button">Discard</button>
+    </div>
+  </template>
+
+  <template id="controls-template">
+    <div class="seg" data-scene-seg role="group" aria-label="Preview scene">
+      <button type="button" data-scene="inapp" class="is-on">In-app</button>
+      <button type="button" data-scene="home">Home</button>
+    </div>
+    <div class="seg" data-scheme-seg role="group" aria-label="Preview scheme">
+      <button type="button" data-scheme="light" class="is-on">Light</button>
+      <button type="button" data-scheme="dark">Dark</button>
+    </div>
+  </template>
+
+  <template id="mock-template">
+    <div class="mock" data-mock>
+      <div class="mock-scene mock-inapp is-on" data-scene-panel="inapp">
+        <aside class="side">
+          <div class="side-brand">
+            <div class="logo">T</div>
+            <div>
+              <div class="name">YourCompany</div>
+              <div class="plan">Community</div>
+            </div>
+          </div>
+          <div class="section">Installed</div>
+          <div class="app is-on"><span class="g">A</span><span class="app-label">Accounting</span></div>
+          <div class="app"><span class="g">C</span><span class="app-label">Contacts</span></div>
+          <div class="app"><span class="g">S</span><span class="app-label">Sales</span></div>
+          <div class="app"><span class="g">I</span><span class="app-label">Inventory</span></div>
+          <div class="foot">
+            <span>Home</span>
+            <span>Theme Settings</span>
+          </div>
+        </aside>
+        <div class="nav">
+          <span class="product">Accounting</span>
+          <span class="tab is-on">Customers</span>
+          <span class="tab">Invoices</span>
+          <span class="search"></span>
+        </div>
+        <div class="cp">
+          <span class="crumbs">Accounting / <strong>Customers</strong></span>
+          <div class="actions">
+            <span class="btn">Filters</span>
+            <span class="btn primary">New</span>
+          </div>
+        </div>
+        <div class="main">
+          <div class="stub-metrics">
+            <div class="stub-metric">
+              <div class="lbl">Revenue</div>
+              <div class="num">$15,231</div>
+              <div class="delta">+20.1%</div>
+            </div>
+            <div class="stub-metric">
+              <div class="lbl">Open</div>
+              <div class="num">+2,350</div>
+              <div class="delta">+12%</div>
+            </div>
+          </div>
+          <div class="stub-list">
+            <div class="row"><span>Cloud Subscription</span><span class="amt neg">-$29.00</span></div>
+            <div class="row"><span>Account Refill</span><span class="amt pos">+$150.00</span></div>
+            <div class="row"><span>Support retainer</span><span class="amt neg">-$80.00</span></div>
+          </div>
+          <button type="button" class="stub-cta" tabindex="-1">New</button>
+        </div>
+      </div>
+      <div class="mock-scene mock-home" data-scene-panel="home">
+        <div class="topbar">
+          <span>Tweak / Home</span>
+          <span class="sy">SYSTRAY · JP</span>
+        </div>
+        <div class="home-body">
+          <div class="command"><span class="prompt">&gt;</span> Filter installed apps</div>
+          <div class="plaques">
+            <div class="plaque"><span class="g" style="background:#0ea5e9">A</span><span class="tag">acct</span></div>
+            <div class="plaque"><span class="g" style="background:#10b981">C</span><span class="tag">crm</span></div>
+            <div class="plaque"><span class="g" style="background:#f59e0b">S</span><span class="tag">sales</span></div>
+            <div class="plaque"><span class="g" style="background:#8b5cf6">I</span><span class="tag">inv</span></div>
+            <div class="plaque"><span class="g" style="background:#ef4444">P</span><span class="tag">pos</span></div>
+            <div class="plaque"><span class="g" style="background:#64748b">H</span><span class="tag">hr</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    const DEFAULTS = {
+      primary: { light: "#6366F1", dark: "#818CF8" },
+      brand: { light: "#6366F1", dark: "#818CF8" },
+      destructive: { light: "#EF4444", dark: "#F87171" },
+      background: { light: "#F8FAFC", dark: "#1E293B" },
+      surface: { light: "#FFFFFF", dark: "#334155" },
+      foreground: { light: "#1E293B", dark: "#E2E8F0" },
+      sidebar: { light: "#F3F4F6", dark: "#0F172A" },
+      density: 16,
+      radius: 8,
+      sans: "Inter",
+      mono: "JetBrains Mono",
+    };
+
+    const state = {
+      variant: "A",
+      scene: "inapp",
+      scheme: "light",
+      tokens: structuredClone(DEFAULTS),
+      hexTimers: {},
+    };
+
+    const variants = [
+      {
+        key: "A",
+        name: "Specimen well",
+        blurb: "Dark lab bezel + mono HUD. Operator vernacular on the rail chrome.",
+        sig: "Signature: specimen well with live LED + bezel foot readout.",
+      },
+      {
+        key: "B",
+        name: "Soft dock card",
+        blurb: "Surface card continuous with Soft SaaS. Quiet SaaS framing.",
+        sig: "Signature: soft elevated card; preview feels part of Settings, not a lab.",
+      },
+      {
+        key: "C",
+        name: "Draft stamp board",
+        blurb: "Clipboard + LIVE DRAFT stamp + vertical scene tabs.",
+        sig: "Signature: paper specimen metaphor for unsaved Company Theme.",
+      },
+    ];
+
+    const formTpl = document.getElementById("form-template");
+    const controlsTpl = document.getElementById("controls-template");
+    const mockTpl = document.getElementById("mock-template");
+
+    function mountHosts() {
+      document.querySelectorAll(".host").forEach((host) => {
+        const form = host.querySelector("[data-form]");
+        form.appendChild(formTpl.content.cloneNode(true));
+
+        const controlsSlots = host.querySelectorAll("[data-controls]");
+        controlsSlots.forEach((slot) => {
+          slot.appendChild(controlsTpl.content.cloneNode(true));
+        });
+
+        const schemeOnly = host.querySelector("[data-controls-scheme]");
+        if (schemeOnly) {
+          const frag = controlsTpl.content.cloneNode(true);
+          frag.querySelector("[data-scene-seg]")?.remove();
+          schemeOnly.appendChild(frag);
+        }
+
+        host.querySelectorAll("[data-viewport]").forEach((vp) => {
+          vp.appendChild(mockTpl.content.cloneNode(true));
+        });
+
+        bindForm(host);
+        bindRail(host);
+      });
+    }
+
+    function bindForm(host) {
+      host.querySelectorAll("[data-k]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const [token, mode] = el.dataset.k.split(".");
+          state.tokens[token][mode] = el.value.toUpperCase();
+          syncInputs();
+          paintAll();
+        });
+      });
+      host.querySelectorAll("[data-hex]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const key = el.dataset.hex;
+          clearTimeout(state.hexTimers[key]);
+          state.hexTimers[key] = setTimeout(() => {
+            let v = el.value.trim();
+            if (!/^#?[0-9a-fA-F]{6}$/.test(v)) return;
+            if (v[0] !== "#") v = "#" + v;
+            const [token, mode] = key.split(".");
+            state.tokens[token][mode] = v.toUpperCase();
+            syncInputs();
+            paintAll();
+          }, 120);
+        });
+      });
+      host.querySelectorAll("[data-density] button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.tokens.density = Number(btn.dataset.d);
+          syncInputs();
+          paintAll();
+        });
+      });
+      host.querySelectorAll("[data-radius]").forEach((el) => {
+        el.addEventListener("input", () => {
+          state.tokens.radius = Number(el.value);
+          syncInputs();
+          paintAll();
+        });
+      });
+      host.querySelectorAll("[data-font]").forEach((el) => {
+        el.addEventListener("change", () => {
+          state.tokens[el.dataset.font === "sans" ? "sans" : el.dataset.font === "mono" ? "mono" : "serif"] =
+            el.value;
+          // map serif unused in miniature; sans/mono paint
+          if (el.dataset.font === "sans") state.tokens.sans = el.value;
+          if (el.dataset.font === "mono") state.tokens.mono = el.value;
+          paintAll();
+        });
+      });
+      host.querySelectorAll("[data-reset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const kind = btn.dataset.reset;
+          if (kind === "colors") {
+            ["primary","brand","destructive","background","surface","foreground","sidebar"].forEach((t) => {
+              state.tokens[t] = structuredClone(DEFAULTS[t]);
+            });
+          }
+          if (kind === "layout") {
+            state.tokens.density = DEFAULTS.density;
+            state.tokens.radius = DEFAULTS.radius;
+            state.tokens.sans = DEFAULTS.sans;
+            state.tokens.mono = DEFAULTS.mono;
+          }
+          syncInputs();
+          paintAll();
+        });
+      });
+    }
+
+    function bindRail(host) {
+      host.querySelectorAll("[data-scene]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.scene = btn.dataset.scene;
+          syncChrome();
+          paintAll();
+        });
+      });
+      host.querySelectorAll("[data-scene-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.scene = btn.dataset.sceneBtn;
+          syncChrome();
+          paintAll();
+        });
+      });
+      host.querySelectorAll("[data-scheme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.scheme = btn.dataset.scheme;
+          syncChrome();
+          paintAll();
+        });
+      });
+      const collapse = host.querySelector("[data-collapse]");
+      const rail = host.querySelector("[data-rail]");
+      if (collapse && rail) {
+        collapse.addEventListener("click", () => {
+          const on = rail.classList.toggle("is-collapsed");
+          collapse.textContent = on ? "Preview · show" : "Preview · hide";
+        });
+      }
+    }
+
+    function syncInputs() {
+      document.querySelectorAll(".host").forEach((host) => {
+        Object.keys(DEFAULTS).forEach((token) => {
+          if (!DEFAULTS[token] || typeof DEFAULTS[token] !== "object" || !DEFAULTS[token].light) return;
+          ["light", "dark"].forEach((mode) => {
+            const hex = state.tokens[token][mode];
+            host.querySelectorAll(`[data-k="${token}.${mode}"]`).forEach((el) => { el.value = hex; });
+            host.querySelectorAll(`[data-hex="${token}.${mode}"]`).forEach((el) => { el.value = hex; });
+          });
+        });
+        host.querySelectorAll("[data-density] button").forEach((btn) => {
+          btn.classList.toggle("is-on", Number(btn.dataset.d) === state.tokens.density);
+        });
+        host.querySelectorAll("[data-radius]").forEach((el) => { el.value = state.tokens.radius; });
+        host.querySelectorAll("[data-radius-val]").forEach((el) => {
+          el.textContent = state.tokens.radius + "px";
+        });
+      });
+    }
+
+    function syncChrome() {
+      document.querySelectorAll(".host").forEach((host) => {
+        host.querySelectorAll("[data-scene]").forEach((btn) => {
+          btn.classList.toggle("is-on", btn.dataset.scene === state.scene);
+        });
+        host.querySelectorAll("[data-scene-btn]").forEach((btn) => {
+          btn.classList.toggle("is-on", btn.dataset.sceneBtn === state.scene);
+        });
+        host.querySelectorAll("[data-scheme]").forEach((btn) => {
+          btn.classList.toggle("is-on", btn.dataset.scheme === state.scheme);
+        });
+      });
+    }
+
+    function paintMock(mock) {
+      const mode = state.scheme;
+      const t = state.tokens;
+      mock.classList.toggle("is-dark", mode === "dark");
+      mock.style.setProperty("--signal", t.primary[mode]);
+      mock.style.setProperty("--brand", t.brand[mode]);
+      mock.style.setProperty("--danger", t.destructive[mode]);
+      mock.style.setProperty("--paper", t.background[mode]);
+      mock.style.setProperty("--panel", t.surface[mode]);
+      mock.style.setProperty("--ink", t.foreground[mode]);
+      mock.style.setProperty("--sidebar", t.sidebar[mode]);
+      mock.style.setProperty("--radius", t.radius + "px");
+      mock.style.setProperty("--space", t.density + "px");
+      mock.style.setProperty("--font-sans", t.sans + ", system-ui, sans-serif");
+      mock.style.setProperty("--font-mono", '"' + t.mono + '", ui-monospace, monospace');
+      mock.querySelectorAll("[data-scene-panel]").forEach((panel) => {
+        panel.classList.toggle("is-on", panel.dataset.scenePanel === state.scene);
+      });
+    }
+
+    function paintAll() {
+      document.querySelectorAll("[data-mock]").forEach(paintMock);
+    }
+
+    function showVariant(key) {
+      state.variant = key;
+      const meta = variants.find((v) => v.key === key);
+      document.querySelectorAll(".host").forEach((h) => {
+        h.classList.toggle("is-active", h.id === "variant-" + key);
+      });
+      document.getElementById("variant-label").textContent = key + " — " + meta.name;
+      const params = new URLSearchParams(location.search);
+      params.set("variant", key);
+      history.replaceState(null, "", "?" + params.toString());
+    }
+
+    function cycle(delta) {
+      const i = variants.findIndex((v) => v.key === state.variant);
+      const next = variants[(i + delta + variants.length) % variants.length];
+      showVariant(next.key);
+    }
+
+    mountHosts();
+    syncInputs();
+    syncChrome();
+    paintAll();
+
+    const params = new URLSearchParams(location.search);
+    const initial = (params.get("variant") || "A").toUpperCase();
+    showVariant(variants.some((v) => v.key === initial) ? initial : "A");
+
+    document.getElementById("prev").addEventListener("click", () => cycle(-1));
+    document.getElementById("next").addEventListener("click", () => cycle(1));
+    window.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target.isContentEditable) return;
+      if (e.key === "ArrowLeft") cycle(-1);
+      if (e.key === "ArrowRight") cycle(1);
+    });
+  </script>
+</body>
+</html>
