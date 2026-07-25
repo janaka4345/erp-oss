@@ -43,7 +43,7 @@ A handoffable Odoo 19 Community **Tweak** (Backend Theme) product spec: one poli
 
 ## Not yet specified
 
-_(empty — decision frontier clear. Spec: [spec.md](spec.md). Full-module map: [docs/superpowers/specs/2026-07-25-tweak-full-module-map-design.md](../../docs/superpowers/specs/2026-07-25-tweak-full-module-map-design.md). Build tickets: [tickets/01–09](tickets/) (`ready-for-agent`). Frontier: [01](tickets/01-tweak-scaffold-corporate-modern.md).)_
+_(empty — decision frontier clear. Spec: [spec.md](spec.md). Full-module map: [docs/superpowers/specs/2026-07-25-tweak-full-module-map-design.md](../../docs/superpowers/specs/2026-07-25-tweak-full-module-map-design.md). Plans: [01](../../docs/superpowers/plans/2026-07-25-tweak-ticket-01-scaffold.md) · [02](../../docs/superpowers/plans/2026-07-25-tweak-ticket-02-brand-token-paint.md) · [03](../../docs/superpowers/plans/2026-07-25-tweak-ticket-03-color-scheme-dark.md) · [04](../../docs/superpowers/plans/2026-07-25-tweak-ticket-04-theme-settings.md) · [05](../../docs/superpowers/plans/2026-07-25-tweak-ticket-05-login-branding.md) · [06](../../docs/superpowers/plans/2026-07-25-tweak-ticket-06-apps-sidebar.md) · [07](../../docs/superpowers/plans/2026-07-25-tweak-ticket-07-home-operator-console.md) · [08](../../docs/superpowers/plans/2026-07-25-tweak-ticket-08-theme-settings-preview.md) · [09](../../docs/superpowers/plans/2026-07-25-tweak-ticket-09-curated-view-polish.md). Build tickets: [tickets/01–09](tickets/). Frontier: finish/verify [01](tickets/01-tweak-scaffold-corporate-modern.md) then [02](tickets/02-company-theme-brand-token-paint.md).)_
 
 ## Out of scope
 
