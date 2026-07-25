@@ -31,6 +31,21 @@ class TestTweakColorSchemeField(TransactionCase):
         arch = view.arch_db or view.get_combined_arch()
         self.assertIn("tweak_color_scheme", arch)
 
+    def test_non_admin_can_write_own_color_scheme(self):
+        """Preferences self-edit must work without sudo (SELF_* fields)."""
+        user = new_test_user(
+            self.env,
+            "scheme_self_write",
+            password="scheme",
+            groups="base.group_user",
+        )
+        self.assertIn("tweak_color_scheme", user.SELF_WRITEABLE_FIELDS)
+        self.assertIn("tweak_color_scheme", user.SELF_READABLE_FIELDS)
+        user.with_user(user).write({"tweak_color_scheme": "dark"})
+        self.assertEqual(user.tweak_color_scheme, "dark")
+        user.with_user(user).write({"tweak_color_scheme": "light"})
+        self.assertEqual(user.tweak_color_scheme, "light")
+
 
 @tagged("post_install", "-at_install")
 class TestTweakColorSchemeHttp(HttpCase):

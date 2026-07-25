@@ -14,6 +14,14 @@ class ResUsers(models.Model):
         required=True,
     )
 
+    @property
+    def SELF_READABLE_FIELDS(self):
+        return super().SELF_READABLE_FIELDS + ["tweak_color_scheme"]
+
+    @property
+    def SELF_WRITEABLE_FIELDS(self):
+        return super().SELF_WRITEABLE_FIELDS + ["tweak_color_scheme"]
+
     def action_tweak_set_color_scheme(self, scheme):
         """Write Color scheme User Shell Pref and request full webclient reload."""
         self.ensure_one()
