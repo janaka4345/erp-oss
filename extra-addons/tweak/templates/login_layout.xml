@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="tweak_login_layout_brand" inherit_id="web.login_layout">
+        <xpath expr="//t[@t-set='body_classname']" position="attributes">
+            <attribute name="t-value">'bg-100 o_tweak_login'</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='web.frontend_layout']" position="inside">
+            <t t-set="head">
+                <t t-out="head or None"/>
+                <t t-set="tweak_login_company" t-value="request.env.company"/>
+                <style id="tweak_login_brand">
+:root, .o_tweak_login {
+  --tweak-login-primary: <t t-esc="tweak_login_company.tweak_primary_light or '#6366F1'"/>;
+  --tweak-login-background: <t t-esc="tweak_login_company.tweak_background_light or '#F8FAFC'"/>;
+}
+                </style>
+            </t>
+        </xpath>
+    </template>
+</odoo>

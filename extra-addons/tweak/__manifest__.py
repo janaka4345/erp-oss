@@ -12,6 +12,7 @@
     "excludes": ["web_enterprise"],
     "data": [
         "templates/webclient_bootstrap.xml",
+        "templates/login_layout.xml",
         "views/res_users_views.xml",
         "views/res_config_settings_views.xml",
     ],
@@ -35,6 +36,9 @@
                 "web/static/src/scss/primary_variables.scss",
                 "tweak/static/src/scss/primary_variables.dark.scss",
             ),
+        ],
+        "web.assets_frontend": [
+            "tweak/static/src/login/login_brand.scss",
         ],
     },
     "installable": True,

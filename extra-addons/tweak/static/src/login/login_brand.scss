@@ -1,0 +1,13 @@
+.o_tweak_login {
+  background-color: var(--tweak-login-background) !important;
+
+  .o_database_list.bg-100,
+  .card.bg-100 {
+    background-color: var(--tweak-login-background) !important;
+  }
+
+  .oe_login_form .btn-primary {
+    background-color: var(--tweak-login-primary);
+    border-color: var(--tweak-login-primary);
+  }
+}

@@ -2,3 +2,4 @@ from . import test_scaffold
 from . import test_brand_token_paint
 from . import test_color_scheme
 from . import test_theme_settings
+from . import test_login_branding
