@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tweak.AppsSidebar">
+        <aside t-if="shouldRender"
+               class="o_tweak_apps_sidebar"
+               t-att-class="{ 'o_tweak_apps_sidebar_is_collapsed': isCollapsed }"
+               t-att-aria-label="'Apps Sidebar'">
+            <div class="o_tweak_apps_sidebar_brand">
+                <button type="button"
+                        class="o_tweak_apps_sidebar_brand_toggle"
+                        t-on-click="onExpand"
+                        t-att-aria-label="isCollapsed ? 'Expand Apps Sidebar' : 'Company'"
+                        t-att-title="isCollapsed ? 'Expand sidebar' : companyName">
+                    <span class="o_tweak_logo_face">
+                        <img t-att-src="companyLogoUrl" alt="" class="o_tweak_apps_sidebar_logo_img"/>
+                    </span>
+                    <span class="o_tweak_expand_face" aria-hidden="true">
+                        <!-- panel-expand icon — never ↔ as the button glyph -->
+                        <svg viewBox="0 0 16 16" width="16" height="16" focusable="false">
+                            <path fill="currentColor"
+                                  d="M2 2h5v1.5H3.5V13H7V14.5H2zm7 0h5v12.5H9V13h3.5V3.5H9z"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="o_tweak_apps_sidebar_brand_copy">
+                    <div class="o_tweak_apps_sidebar_brand_name" t-esc="companyName"/>
+                    <div class="o_tweak_apps_sidebar_brand_plan">Apps</div>
+                </div>
+                <button t-if="!isCollapsed"
+                        type="button"
+                        class="o_tweak_apps_sidebar_collapse_btn"
+                        title="Collapse Apps Sidebar"
+                        aria-label="Collapse Apps Sidebar"
+                        t-on-click="onCollapse">
+                    <!-- panel-collapse icon -->
+                    <svg viewBox="0 0 16 16" width="16" height="16" focusable="false">
+                        <path fill="currentColor"
+                              d="M9.5 2H14v12.5H9.5V13H12.5V3.5H9.5zM2 2h5v1.5H3.5V13H7v1.5H2z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="o_tweak_apps_sidebar_section">Apps</div>
+            <nav class="o_tweak_apps_sidebar_nav" role="menu">
+                <t t-foreach="apps" t-as="app" t-key="app.id">
+                    <button type="button"
+                            class="o_tweak_apps_sidebar_app"
+                            t-att-class="{ 'o_tweak_apps_sidebar_app_active': currentApp and currentApp.id === app.id }"
+                            role="menuitem"
+                            t-att-title="app.name"
+                            t-att-data-menu-xmlid="app.xmlid"
+                            t-on-click="() => this.onAppClick(app)">
+                        <img t-if="app.webIconData"
+                             class="o_tweak_apps_sidebar_app_icon"
+                             t-att-src="app.webIconData"
+                             alt=""/>
+                        <img t-else=""
+                             class="o_tweak_apps_sidebar_app_icon"
+                             src="/base/static/description/icon.png"
+                             alt=""/>
+                        <span class="o_tweak_apps_sidebar_app_label" t-esc="app.name"/>
+                    </button>
+                </t>
+            </nav>
+        </aside>
+    </t>
+</templates>

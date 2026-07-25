@@ -29,6 +29,12 @@
             "tweak/static/src/scss/fonts.scss",
             "tweak/static/src/webclient/color_scheme/color_scheme_menu.js",
             "tweak/static/src/webclient/theme_settings/theme_settings_menu.js",
+            "tweak/static/src/webclient/apps_sidebar/apps_sidebar.js",
+            "tweak/static/src/webclient/apps_sidebar/apps_sidebar.xml",
+            "tweak/static/src/webclient/apps_sidebar/apps_sidebar.scss",
+            "tweak/static/src/webclient/apps_sidebar/webclient.js",
+            "tweak/static/src/webclient/apps_sidebar/webclient.xml",
+            "tweak/static/src/webclient/apps_sidebar/webclient.scss",
         ],
         "web.assets_web_dark": [
             (

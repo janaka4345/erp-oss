@@ -1,0 +1,217 @@
+.o_tweak_apps_sidebar {
+    --o-tweak-side-w: 220px;
+    grid-area: tweak-sidebar;
+    width: var(--o-tweak-side-w);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 12px 16px;
+    overflow: hidden;
+    background: linear-gradient(
+        180deg,
+        var(--tweak-background, #f8fafc) 0%,
+        var(--tweak-sidebar, #f3f4f6) 48px
+    );
+    border-right: 1px solid #d1d5db;
+    box-shadow: inset -1px 0 0 #d1d5db;
+    color: var(--tweak-foreground, #1e293b);
+    border-radius: 0;
+    transition: width 180ms ease, padding 180ms ease, background 180ms ease;
+
+    &.o_tweak_apps_sidebar_is_collapsed {
+        --o-tweak-side-w: 64px;
+        padding: 0 8px 12px;
+        background: var(--tweak-surface, #ffffff);
+        box-shadow: 2px 0 12px rgba(15, 23, 42, 0.06);
+        align-items: center;
+        cursor: ew-resize;
+
+        .o_tweak_apps_sidebar_brand_copy,
+        .o_tweak_apps_sidebar_collapse_btn,
+        .o_tweak_apps_sidebar_section,
+        .o_tweak_apps_sidebar_app_label {
+            display: none;
+        }
+
+        .o_tweak_apps_sidebar_brand {
+            justify-content: center;
+            padding: 0;
+            margin-bottom: 8px;
+        }
+
+        .o_tweak_apps_sidebar_brand_toggle {
+            cursor: ew-resize;
+        }
+
+        .o_tweak_apps_sidebar_app {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        &:hover .o_tweak_apps_sidebar_brand_toggle {
+            background: color-mix(in srgb, var(--tweak-primary, #6366f1) 12%, #fff);
+            color: var(--tweak-primary, #6366f1);
+            box-shadow: 0 0 0 1px var(--tweak-primary, #6366f1);
+
+            .o_tweak_logo_face {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+            .o_tweak_expand_face {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    }
+}
+
+.o_tweak_apps_sidebar_brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 8px;
+    border-bottom: 1px solid #d1d5db;
+    margin: 0 0 10px;
+    width: 100%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.o_tweak_apps_sidebar_brand_toggle {
+    appearance: none;
+    border: none;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--tweak-radius, 8px);
+    background: var(--tweak-primary, #6366f1);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    position: relative;
+    cursor: default;
+
+    .o_tweak_logo_face,
+    .o_tweak_expand_face {
+        grid-area: 1 / 1;
+        line-height: 1;
+        transition: opacity 120ms ease, transform 120ms ease;
+    }
+    .o_tweak_expand_face {
+        opacity: 0;
+        transform: scale(0.85);
+        pointer-events: none;
+        display: grid;
+        place-items: center;
+    }
+}
+
+.o_tweak_apps_sidebar_logo_img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.o_tweak_apps_sidebar_brand_copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.o_tweak_apps_sidebar_brand_name {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_tweak_apps_sidebar_brand_plan {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.o_tweak_apps_sidebar_collapse_btn {
+    appearance: none;
+    border: 1px solid #d1d5db;
+    background: var(--tweak-surface, #ffffff);
+    color: #6b7280;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    cursor: pointer;
+
+    &:hover {
+        color: var(--tweak-foreground, #1e293b);
+        border-color: var(--tweak-primary, #6366f1);
+        background: color-mix(in srgb, var(--tweak-primary, #6366f1) 12%, #fff);
+    }
+}
+
+.o_tweak_apps_sidebar_section {
+    font-family: var(--tweak-font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6b7280;
+    padding: 8px 10px 6px;
+}
+
+.o_tweak_apps_sidebar_nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: auto;
+    flex: 1;
+    min-height: 0;
+}
+
+.o_tweak_apps_sidebar_app {
+    appearance: none;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: calc(var(--tweak-density, 16px) * 0.5) 10px;
+    border-radius: var(--tweak-radius, 8px);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tweak-foreground, #1e293b);
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+        background: #e5e7eb;
+    }
+
+    &.o_tweak_apps_sidebar_app_active {
+        background: var(--tweak-primary, #6366f1);
+        color: #fff;
+    }
+}
+
+.o_tweak_apps_sidebar_app_icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.o_tweak_apps_sidebar_is_collapsed .o_tweak_apps_sidebar_app_active {
+    background: color-mix(in srgb, var(--tweak-primary, #6366f1) 12%, #fff);
+    color: var(--tweak-foreground, #1e293b);
+    box-shadow: inset 0 0 0 1.5px var(--tweak-primary, #6366f1);
+}

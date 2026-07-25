@@ -49,3 +49,14 @@ class TestTweakAppsSidebarPref(HttpCase):
             hasattr(Company, "tweak_apps_sidebar_mode"),
             "Do not add company-wide Apps Sidebar mode",
         )
+
+    def test_apps_sidebar_assets_registered(self):
+        # Manifest assets are not persisted as ir.asset rows in Odoo 19;
+        # resolve the live bundle path list instead (paths use a leading /).
+        asset_paths = self.env["ir.asset"]._get_asset_paths("web.assets_backend", {})
+        paths = [entry[0] for entry in asset_paths]
+        for path in (
+            "/tweak/static/src/webclient/apps_sidebar/apps_sidebar.js",
+            "/tweak/static/src/webclient/apps_sidebar/webclient.js",
+        ):
+            self.assertIn(path, paths, f"Expected {path} on web.assets_backend")
