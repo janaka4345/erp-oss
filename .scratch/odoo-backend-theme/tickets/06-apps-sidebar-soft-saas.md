@@ -4,19 +4,21 @@
 
 **Blocked by:** 02 — Company Theme fields + Brand Token paint contract; 03 — Color scheme User Shell Pref + Community dark enablement
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Apps Sidebar is a WebClient child with layout override (not Enterprise HomeMenu)
-- [ ] Expanded Soft SaaS dock and Collapsed icon-only rail match prototype B (hover ↔ cursor + panel-expand icon; collapse control is panel-collapse — not ↔ as the button glyph)
-- [ ] Hidden mode removes the sidebar; Preferences can restore Expanded/Collapsed
-- [ ] Apps Sidebar mode User Shell Pref persists on the user; chrome collapse/expand writes the same pref (no session-only state); no company-wide sidebar default
-- [ ] Preferences exposes Apps Sidebar mode alongside Color scheme
-- [ ] Below `md`, Apps Sidebar is hidden/unmounted (no dual mobile sidebars); at/above `md` mode applies
-- [ ] Sidebar paints from active-company Brand Tokens / Density / Corner radius and follows Color scheme
-- [ ] Manual/tour check against Soft SaaS dock prototype B
+- [x] Apps Sidebar is a WebClient child with layout override (not Enterprise HomeMenu)
+- [x] Expanded Soft SaaS dock and Collapsed icon-only rail match prototype B (hover ↔ cursor + panel-expand icon; collapse control is panel-collapse — not ↔ as the button glyph)
+- [x] Hidden mode removes the sidebar; Preferences can restore Expanded/Collapsed
+- [x] Apps Sidebar mode User Shell Pref persists on the user; chrome collapse/expand writes the same pref (no session-only state); no company-wide sidebar default
+- [x] Preferences exposes Apps Sidebar mode alongside Color scheme
+- [x] Below `md`, Apps Sidebar is hidden/unmounted (no dual mobile sidebars); at/above `md` mode applies
+- [x] Sidebar paints from active-company Brand Tokens / Density / Corner radius and follows Color scheme
+- [x] Manual/tour check against Soft SaaS dock prototype B
 
 ## Parent
 
 [spec.md](../spec.md)
 
 ## Comments
+
+- 2026-07-25: Soft SaaS Apps Sidebar + mode pref per plan docs/superpowers/plans/2026-07-25-tweak-ticket-06-apps-sidebar.md.
