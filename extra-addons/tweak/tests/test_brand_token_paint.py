@@ -53,6 +53,26 @@ class TestTweakCompanyThemeFields(TransactionCase):
         self.assertIn("--tweak-density: 16px;", css)
         self.assertIn("--tweak-radius: 8px;", css)
 
+    def test_tokens_scss_registered_on_backend_assets(self):
+        asset_paths = self.env["ir.asset"]._get_asset_paths("web.assets_backend", {})
+        paths = [entry[0] for entry in asset_paths]
+        self.assertIn(
+            "/tweak/static/src/scss/tokens.scss",
+            paths,
+            "Expected layer-2 tokens.scss on web.assets_backend",
+        )
+
+    def test_still_no_muk_style_color_replace(self):
+        replaces = self.env["ir.asset"].search(
+            [
+                ("directive", "=", "replace"),
+                "|",
+                ("path", "ilike", "tweak%"),
+                ("target", "ilike", "tweak%"),
+            ]
+        )
+        self.assertFalse(replaces)
+
 
 @tagged("post_install", "-at_install")
 class TestTweakPaintCompanyResolve(TransactionCase):

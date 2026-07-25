@@ -1,0 +1,24 @@
+///
+/// Tweak layer-2 helpers — read runtime --tweak-* only.
+/// Never assign Brand Token hex into $o-* here (ADR 0002).
+///
+
+@mixin tweak-surface {
+  background-color: var(--tweak-surface);
+  color: var(--tweak-foreground);
+  border-radius: var(--tweak-radius);
+}
+
+@mixin tweak-page-background {
+  background-color: var(--tweak-background);
+  color: var(--tweak-foreground);
+}
+
+@mixin tweak-signal-accent {
+  color: var(--tweak-primary);
+}
+
+// Smoke consumer so the vars are exercised in the backend bundle.
+.o_web_client {
+  --tweak-font-sans-applied: var(--tweak-font-sans);
+}

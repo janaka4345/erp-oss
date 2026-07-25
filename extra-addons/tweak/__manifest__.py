@@ -21,6 +21,9 @@
                 "tweak/static/src/scss/primary_variables.scss",
             ),
         ],
+        "web.assets_backend": [
+            "tweak/static/src/scss/tokens.scss",
+        ],
     },
     "installable": True,
     "application": False,
