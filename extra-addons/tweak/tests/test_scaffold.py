@@ -31,7 +31,17 @@ class TestTweakScaffold(TransactionCase):
         )
 
     def test_no_muk_style_color_replace_attachments(self):
-        """Ticket 01 must not introduce MuK-style color SCSS replaces."""
+        """Ticket 01 must not introduce MuK-style color SCSS replaces.
+
+        Also covers the automated half of “uninstall leaves no broken Tweak asset
+        hooks”: Tweak never registers replace-directive ir.asset rows. Full
+        uninstall cleanup cannot be asserted in TransactionCase — Odoo 19 raises
+        RuntimeError (“Module operations inside tests are not transactional”)
+        from button_immediate_uninstall. Manual check: Apps → Tweak → Uninstall,
+        then confirm no tweak/% ir.asset leftovers and that
+        web._assets_primary_variables no longer lists
+        /tweak/static/src/scss/primary_variables.scss.
+        """
         replaces = self.env["ir.asset"].search(
             [
                 ("directive", "=", "replace"),
