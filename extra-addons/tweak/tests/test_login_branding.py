@@ -40,3 +40,20 @@ class TestTweakLoginBranding(HttpCase):
             html,
         )
         self.assertIn('rel="shortcut icon"', html)
+
+    def test_login_branding_updates_on_next_full_load(self):
+        company = self.env.company
+        company.write({
+            "tweak_primary_light": "#111111",
+            "tweak_background_light": "#222222",
+        })
+        first = self.url_open("/web/login").text
+        self.assertIn("--tweak-login-primary: #111111;", first)
+        company.write({
+            "tweak_primary_light": "#333333",
+            "tweak_background_light": "#444444",
+        })
+        second = self.url_open("/web/login").text
+        self.assertIn("--tweak-login-primary: #333333;", second)
+        self.assertIn("--tweak-login-background: #444444;", second)
+        self.assertNotIn("--tweak-login-primary: #111111;", second)
