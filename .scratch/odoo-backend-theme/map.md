@@ -43,7 +43,7 @@ A handoffable Odoo 19 Community **Tweak** (Backend Theme) product spec: one poli
 
 ## Not yet specified
 
-_(empty — decision frontier clear. Spec: [spec.md](spec.md). Build tickets: [tickets/01–09](tickets/) (`ready-for-agent`). Frontier: start [01](tickets/01-tweak-scaffold-corporate-modern.md) with `/implement`.)_
+_(empty — decision frontier clear. Spec: [spec.md](spec.md). Full-module map: [docs/superpowers/specs/2026-07-25-tweak-full-module-map-design.md](../../docs/superpowers/specs/2026-07-25-tweak-full-module-map-design.md). Build tickets: [tickets/01–09](tickets/) (`ready-for-agent`). Frontier: [01](tickets/01-tweak-scaffold-corporate-modern.md).)_
 
 ## Out of scope
 
