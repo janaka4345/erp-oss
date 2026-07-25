@@ -1,5 +1,5 @@
 import { Component, useState, onWillUnmount } from "@odoo/owl";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
 import { session } from "@web/session";
 import { user } from "@web/core/user";
 import { url } from "@web/core/utils/urls";
@@ -31,6 +31,16 @@ export class AppsSidebar extends Component {
         onWillUnmount(() => {
             this.env.bus.removeEventListener("MENUS:APP-CHANGED", rerender);
             this._clearShellClasses();
+        });
+        // Re-apply shell classes when crossing md (ui.isSmall); setup/_persistMode alone leave stale classes.
+        let wasSmall = this.ui.isSmall;
+        useBus(this.ui.bus, "resize", () => {
+            if (wasSmall === this.ui.isSmall) {
+                return;
+            }
+            wasSmall = this.ui.isSmall;
+            this._applyShellClasses();
+            this.render();
         });
         this._applyShellClasses();
     }

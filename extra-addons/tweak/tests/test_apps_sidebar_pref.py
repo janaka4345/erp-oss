@@ -60,3 +60,22 @@ class TestTweakAppsSidebarPref(HttpCase):
             "/tweak/static/src/webclient/apps_sidebar/webclient.js",
         ):
             self.assertIn(path, paths, f"Expected {path} on web.assets_backend")
+
+    def test_apps_sidebar_js_reattaches_shell_on_ui_resize(self):
+        """Source lock: md cross re-applies shell classes via ui.bus resize.
+
+        Full DOM assert needs a JS tour/QUnit; this guards the wiring so
+        setup/_persistMode alone cannot regress the isSmall shell refresh.
+        """
+        from odoo.modules.module import get_module_path
+        import os
+
+        js_path = os.path.join(
+            get_module_path("tweak"),
+            "static/src/webclient/apps_sidebar/apps_sidebar.js",
+        )
+        with open(js_path, encoding="utf-8") as handle:
+            source = handle.read()
+        self.assertIn('useBus(this.ui.bus, "resize"', source)
+        self.assertIn("this._applyShellClasses()", source)
+        self.assertIn("wasSmall", source)
