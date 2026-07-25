@@ -1,6 +1,25 @@
 import base64
+import contextlib
+from unittest.mock import Mock
 
+import odoo.http
 from odoo.tests import HttpCase, tagged
+
+
+@contextlib.contextmanager
+def _push_mock_request(env):
+    """Minimal request stack push so QWeb can evaluate `request` in web.layout."""
+    request = Mock(
+        env=env,
+        db=env.registry.db_name,
+        csrf_token=lambda *a, **k: "csrf",
+        session=Mock(debug=""),
+    )
+    odoo.http._request_stack.push(request)
+    try:
+        yield request
+    finally:
+        odoo.http._request_stack.pop()
 
 
 @tagged("post_install", "-at_install")
@@ -57,6 +76,31 @@ class TestTweakLoginBranding(HttpCase):
             content_type.startswith("image/") or favicon_response.content.startswith(b"\x89PNG"),
             f"Expected image response, got Content-Type={content_type!r} "
             f"body_prefix={favicon_response.content[:8]!r}",
+        )
+
+    def test_preset_x_icon_preserved_when_tweak_favicon_set(self):
+        company = self.env.company
+        png = base64.b64encode(
+            b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
+            b"\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\x0f\x00"
+            b"\x00\x01\x01\x00\x05\x18\xd8N\x00\x00\x00\x00IEND\xaeB`\x82"
+        )
+        company.write({"tweak_favicon": png})
+        preset = "/custom/preset-favicon.ico"
+        with _push_mock_request(self.env):
+            html = self.env["ir.qweb"]._render(
+                "web.layout",
+                {
+                    "x_icon": preset,
+                    "title": "t",
+                    "head": "",
+                },
+            )
+        html = str(html)
+        self.assertIn(preset, html)
+        self.assertNotIn(
+            f"/web/image/res.company/{company.id}/tweak_favicon",
+            html,
         )
 
     def test_login_branding_updates_on_next_full_load(self):
