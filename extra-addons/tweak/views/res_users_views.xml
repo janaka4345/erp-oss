@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_simple_modif_color_scheme" model="ir.ui.view">
+        <field name="name">res.users.preferences.tweak.color.scheme</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="inside">
+                <group string="User Shell Prefs">
+                    <field name="tweak_color_scheme" widget="radio" options="{'horizontal': true}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

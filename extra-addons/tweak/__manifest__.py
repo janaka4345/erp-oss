@@ -12,6 +12,7 @@
     "excludes": ["web_enterprise"],
     "data": [
         "templates/webclient_bootstrap.xml",
+        "views/res_users_views.xml",
     ],
     "assets": {
         "web._assets_primary_variables": [
@@ -23,6 +24,7 @@
         ],
         "web.assets_backend": [
             "tweak/static/src/scss/tokens.scss",
+            "tweak/static/src/webclient/color_scheme/color_scheme_menu.js",
         ],
     },
     "installable": True,

@@ -25,6 +25,12 @@ class TestTweakColorSchemeField(TransactionCase):
         user.action_tweak_set_color_scheme("nope")
         self.assertEqual(user.tweak_color_scheme, "light")
 
+    def test_preferences_view_exposes_color_scheme(self):
+        view = self.env.ref("tweak.view_users_form_simple_modif_color_scheme", raise_if_not_found=False)
+        self.assertTrue(view, "Expected Preferences inherit for Color scheme")
+        arch = view.arch_db or view.get_combined_arch()
+        self.assertIn("tweak_color_scheme", arch)
+
 
 @tagged("post_install", "-at_install")
 class TestTweakColorSchemeHttp(HttpCase):
