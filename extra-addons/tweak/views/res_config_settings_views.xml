@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.tweak</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Backend Theme" name="tweak_backend_theme">
+                    <block title="Identity" name="tweak_identity">
+                        <setting string="Logo" help="Company logo used in the shell and login">
+                            <field name="tweak_logo" widget="image" class="ml16" options="{'size': [90, 90]}"/>
+                        </setting>
+                        <setting string="Favicon" help="Browser tab icon for this company">
+                            <field name="tweak_favicon" widget="image" class="ml16" options="{'size': [32, 32]}"/>
+                        </setting>
+                        <setting string="Home background" help="Optional image under the paper Brand Token veil on Home">
+                            <field name="tweak_home_background" widget="image" class="ml16"/>
+                        </setting>
+                        <setting>
+                            <button name="action_tweak_reset_images" type="object" string="Reset images" class="btn-secondary"/>
+                        </setting>
+                    </block>
+
+                    <block title="Colors" name="tweak_colors">
+                        <setting string="Primary" help="Signal accent / primary actions">
+                            <div class="d-flex gap-3">
+                                <div><label for="tweak_primary_light" string="Light"/><field name="tweak_primary_light" widget="color"/></div>
+                                <div><label for="tweak_primary_dark" string="Dark"/><field name="tweak_primary_dark" widget="color"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Navbar" help="Brand chrome / navbar">
+                            <div class="d-flex gap-3">
+                                <div><label for="tweak_brand_light" string="Light"/><field name="tweak_brand_light" widget="color"/></div>
+                                <div><label for="tweak_brand_dark" string="Dark"/><field name="tweak_brand_dark" widget="color"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Destructive">
+                            <div class="d-flex gap-3">
+                                <div><label for="tweak_destructive_light" string="Light"/><field name="tweak_destructive_light" widget="color"/></div>
+                                <div><label for="tweak_destructive_dark" string="Dark"/><field name="tweak_destructive_dark" widget="color"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Page background">
+                            <div class="d-flex gap-3">
+                                <div><label for="tweak_background_light" string="Light"/><field name="tweak_background_light" widget="color"/></div>
+                                <div><label for="tweak_background_dark" string="Dark"/><field name="tweak_background_dark" widget="color"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Surface">
+                            <div class="d-flex gap-3">
+                                <div><label for="tweak_surface_light" string="Light"/><field name="tweak_surface_light" widget="color"/></div>
+                                <div><label for="tweak_surface_dark" string="Dark"/><field name="tweak_surface_dark" widget="color"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Text">
+                            <div class="d-flex gap-3">
+                                <div><label for="tweak_foreground_light" string="Light"/><field name="tweak_foreground_light" widget="color"/></div>
+                                <div><label for="tweak_foreground_dark" string="Dark"/><field name="tweak_foreground_dark" widget="color"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Apps Sidebar">
+                            <div class="d-flex gap-3">
+                                <div><label for="tweak_sidebar_light" string="Light"/><field name="tweak_sidebar_light" widget="color"/></div>
+                                <div><label for="tweak_sidebar_dark" string="Dark"/><field name="tweak_sidebar_dark" widget="color"/></div>
+                            </div>
+                        </setting>
+                        <setting>
+                            <button name="action_tweak_reset_colors" type="object" string="Reset colors" class="btn-secondary"/>
+                        </setting>
+                    </block>
+
+                    <block title="Typography" name="tweak_typography">
+                        <setting string="Sans" help="Font allowlist sans family">
+                            <field name="tweak_font_sans"/>
+                        </setting>
+                        <setting string="Serif" help="Font allowlist serif family">
+                            <field name="tweak_font_serif"/>
+                        </setting>
+                        <setting string="Mono" help="Font allowlist mono family">
+                            <field name="tweak_font_mono"/>
+                        </setting>
+                    </block>
+
+                    <block title="Layout" name="tweak_layout">
+                        <setting string="Density" help="Compact 12 · Comfortable 16 · Spacious 20">
+                            <field name="tweak_density" widget="radio" options="{'horizontal': true}"/>
+                        </setting>
+                        <setting string="Corner radius" help="0–24px; snaps None 0 · Sharp 4 · Soft 8 · Rounded 12">
+                            <field name="tweak_corner_radius"/>
+                        </setting>
+                        <setting>
+                            <button name="action_tweak_reset_layout" type="object" string="Reset layout" class="btn-secondary"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

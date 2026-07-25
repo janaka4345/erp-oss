@@ -8,11 +8,12 @@
     "version": "19.0.1.1.0",
     "category": "Themes/Backend",
     "license": "LGPL-3",
-    "depends": ["web"],
+    "depends": ["web", "base_setup"],
     "excludes": ["web_enterprise"],
     "data": [
         "templates/webclient_bootstrap.xml",
         "views/res_users_views.xml",
+        "views/res_config_settings_views.xml",
     ],
     "assets": {
         "web._assets_primary_variables": [
