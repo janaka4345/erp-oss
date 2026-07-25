@@ -17,4 +17,12 @@
             </t>
         </xpath>
     </template>
+
+    <template id="tweak_web_layout_favicon" inherit_id="web.layout">
+        <xpath expr="//link[@rel='shortcut icon']" position="before">
+            <t t-if="not x_icon and request.env.company.sudo().tweak_favicon">
+                <t t-set="x_icon" t-value="'/web/image/res.company/%s/tweak_favicon' % request.env.company.id"/>
+            </t>
+        </xpath>
+    </template>
 </odoo>

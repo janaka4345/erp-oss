@@ -22,3 +22,21 @@ class TestTweakLoginBranding(HttpCase):
         # Stock login form preserved (light-touch)
         self.assertIn("oe_login_form", html)
         self.assertIn('name="login"', html)
+
+    def test_login_favicon_uses_company_binary_when_set(self):
+        company = self.env.company
+        # Minimal PNG 1x1
+        png = base64.b64encode(
+            b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
+            b"\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\x0f\x00"
+            b"\x00\x01\x01\x00\x05\x18\xd8N\x00\x00\x00\x00IEND\xaeB`\x82"
+        )
+        company.write({"tweak_favicon": png})
+        response = self.url_open("/web/login")
+        self.assertEqual(response.status_code, 200)
+        html = response.text
+        self.assertIn(
+            f"/web/image/res.company/{company.id}/tweak_favicon",
+            html,
+        )
+        self.assertIn('rel="shortcut icon"', html)
