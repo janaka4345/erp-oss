@@ -52,3 +52,81 @@ class TestTweakCompanyThemeFields(TransactionCase):
         self.assertIn("--tweak-primary: var(--tweak-primary-light);", css)
         self.assertIn("--tweak-density: 16px;", css)
         self.assertIn("--tweak-radius: 8px;", css)
+
+
+@tagged("post_install", "-at_install")
+class TestTweakPaintCompanyResolve(TransactionCase):
+    def test_resolve_paint_company_from_cids_intersection(self):
+        company_a = self.env["res.company"].create({"name": "A Paint"})
+        company_b = self.env["res.company"].create({
+            "name": "B Paint",
+            "tweak_primary_light": "#ABCDEF",
+        })
+        user = new_test_user(
+            self.env,
+            "paint_user",
+            password="paint",
+            company_id=company_a.id,
+            company_ids=[Command.set([company_a.id, company_b.id])],
+        )
+        IrHttp = self.env["ir.http"].with_user(user)
+        # Simulate cookie ids via method kwargs helper (implementation accepts
+        # optional cids_cookie for unit tests without a full HTTP request).
+        paint = IrHttp._tweak_resolve_paint_company(
+            user=user, cids_cookie=f"{company_b.id}-{company_a.id}"
+        )
+        self.assertEqual(paint, company_b)
+
+    def test_resolve_falls_back_to_user_company_when_cids_invalid(self):
+        company_a = self.env["res.company"].create({"name": "A Fallback"})
+        company_other = self.env["res.company"].create({"name": "Other"})
+        user = new_test_user(
+            self.env,
+            "paint_fallback",
+            password="paint",
+            company_id=company_a.id,
+            company_ids=[Command.set([company_a.id])],
+        )
+        IrHttp = self.env["ir.http"]
+        paint = IrHttp._tweak_resolve_paint_company(
+            user=user, cids_cookie=str(company_other.id)
+        )
+        self.assertEqual(paint, company_a)
+
+
+@tagged("post_install", "-at_install")
+class TestTweakBrandTokenBootstrap(HttpCase):
+    def test_webclient_bootstrap_contains_active_company_tokens(self):
+        company = self.env.company
+        company.write({"tweak_primary_light": "#123456"})
+        self.authenticate("admin", "admin")
+        self.opener.cookies.set("cids", str(company.id))
+        response = self.url_open("/odoo")
+        self.assertEqual(response.status_code, 200)
+        html = response.text
+        self.assertIn('id="tweak_brand_tokens"', html)
+        self.assertIn("--tweak-primary-light: #123456;", html)
+        self.assertIn("--tweak-primary: var(--tweak-primary-light);", html)
+
+    def test_non_active_company_field_change_does_not_paint(self):
+        company_a = self.env["res.company"].create({
+            "name": "Active Paint Co",
+            "tweak_primary_light": "#AAAAAA",
+        })
+        company_b = self.env["res.company"].create({
+            "name": "Other Paint Co",
+            "tweak_primary_light": "#BBBBBB",
+        })
+        user = new_test_user(
+            self.env,
+            "multi_paint",
+            password="paint",
+            company_id=company_a.id,
+            company_ids=[Command.set([company_a.id, company_b.id])],
+        )
+        self.authenticate("multi_paint", "paint")
+        self.opener.cookies.set("cids", str(company_a.id))
+        response = self.url_open("/odoo")
+        html = response.text
+        self.assertIn("--tweak-primary-light: #AAAAAA;", html)
+        self.assertNotIn("--tweak-primary-light: #BBBBBB;", html)

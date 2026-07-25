@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="tweak_webclient_bootstrap_brand_tokens" inherit_id="web.webclient_bootstrap">
+        <xpath expr="//t[@t-set='head_web']" position="inside">
+            <style t-if="tweak_brand_token_style" id="tweak_brand_tokens">
+                <t t-out="tweak_brand_token_style"/>
+            </style>
+        </xpath>
+    </template>
+</odoo>
