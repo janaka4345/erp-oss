@@ -39,3 +39,16 @@ class IrHttp(models.AbstractModel):
         context = super().webclient_rendering_context()
         context["tweak_brand_token_style"] = self._tweak_brand_token_style()
         return context
+
+    def session_info(self):
+        result = super().session_info()
+        user_companies = result.get("user_companies")
+        if not user_companies:
+            return result
+        allowed = user_companies.get("allowed_companies") or {}
+        Company = self.env["res.company"].sudo()
+        for cid, data in allowed.items():
+            company = Company.browse(int(cid))
+            if company.exists():
+                data["tweak_brand_tokens"] = company._tweak_brand_token_map()
+        return result

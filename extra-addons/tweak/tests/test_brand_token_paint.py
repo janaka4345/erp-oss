@@ -130,3 +130,29 @@ class TestTweakBrandTokenBootstrap(HttpCase):
         html = response.text
         self.assertIn("--tweak-primary-light: #AAAAAA;", html)
         self.assertNotIn("--tweak-primary-light: #BBBBBB;", html)
+
+    def test_session_info_includes_brand_token_hexes(self):
+        company = self.env.company
+        company.write({
+            "tweak_primary_light": "#101010",
+            "tweak_primary_dark": "#F0F0F0",
+        })
+        self.authenticate("admin", "admin")
+        payload = json.dumps({"jsonrpc": "2.0", "method": "call", "id": str(uuid4()), "params": {}})
+        headers = {"Content-Type": "application/json"}
+        response = self.url_open(
+            "/web/session/get_session_info", data=payload, headers=headers
+        )
+        self.assertEqual(response.status_code, 200)
+        result = response.json()["result"]
+        allowed = result["user_companies"]["allowed_companies"]
+        entry = allowed[str(company.id)]
+        self.assertIn("tweak_brand_tokens", entry)
+        self.assertEqual(entry["tweak_brand_tokens"]["primary"]["light"], "#101010")
+        self.assertEqual(entry["tweak_brand_tokens"]["primary"]["dark"], "#F0F0F0")
+        for key in (
+            "primary", "brand", "destructive", "background",
+            "surface", "foreground", "sidebar",
+        ):
+            self.assertIn("light", entry["tweak_brand_tokens"][key])
+            self.assertIn("dark", entry["tweak_brand_tokens"][key])
