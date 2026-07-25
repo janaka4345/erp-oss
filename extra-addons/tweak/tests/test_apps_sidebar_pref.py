@@ -1,0 +1,51 @@
+import json
+from uuid import uuid4
+
+from odoo.tests import HttpCase, tagged
+
+
+@tagged("post_install", "-at_install")
+class TestTweakAppsSidebarPref(HttpCase):
+    def test_default_apps_sidebar_mode_is_expanded(self):
+        user = self.env["res.users"].create(
+            {
+                "name": "Sidebar Pref User",
+                "login": "tweak_sidebar_pref@example.com",
+                "password": "tweak_sidebar_pref",
+            }
+        )
+        self.assertEqual(user.tweak_apps_sidebar_mode, "expanded")
+
+    def test_user_can_persist_collapsed_and_hidden(self):
+        user = self.env.user
+        user.tweak_apps_sidebar_mode = "collapsed"
+        self.assertEqual(user.tweak_apps_sidebar_mode, "collapsed")
+        user.tweak_apps_sidebar_mode = "hidden"
+        self.assertEqual(user.tweak_apps_sidebar_mode, "hidden")
+        user.tweak_apps_sidebar_mode = "expanded"
+        self.assertEqual(user.tweak_apps_sidebar_mode, "expanded")
+
+    def test_session_info_exposes_apps_sidebar_mode(self):
+        # Brief used TransactionCase + session_info(); Odoo 19 needs a bound
+        # HTTP request — hit get_session_info like brand-token coverage.
+        admin = self.env.ref("base.user_admin")
+        admin.tweak_apps_sidebar_mode = "collapsed"
+        self.authenticate("admin", "admin")
+        payload = json.dumps(
+            {"jsonrpc": "2.0", "method": "call", "id": str(uuid4()), "params": {}}
+        )
+        headers = {"Content-Type": "application/json"}
+        response = self.url_open(
+            "/web/session/get_session_info", data=payload, headers=headers
+        )
+        self.assertEqual(response.status_code, 200)
+        info = response.json()["result"]
+        self.assertEqual(info.get("tweak_apps_sidebar_mode"), "collapsed")
+
+    def test_no_company_wide_sidebar_default_field(self):
+        """Apps Sidebar mode is User Shell Pref only — not Company Theme."""
+        Company = self.env["res.company"]
+        self.assertFalse(
+            hasattr(Company, "tweak_apps_sidebar_mode"),
+            "Do not add company-wide Apps Sidebar mode",
+        )

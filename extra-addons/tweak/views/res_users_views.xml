@@ -8,6 +8,7 @@
             <xpath expr="//group" position="inside">
                 <group string="User Shell Prefs">
                     <field name="tweak_color_scheme" widget="radio" options="{'horizontal': true}"/>
+                    <field name="tweak_apps_sidebar_mode"/>
                 </group>
             </xpath>
         </field>

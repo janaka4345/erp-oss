@@ -14,13 +14,30 @@ class ResUsers(models.Model):
         required=True,
     )
 
+    tweak_apps_sidebar_mode = fields.Selection(
+        selection=[
+            ("expanded", "Expanded"),
+            ("collapsed", "Collapsed"),
+            ("hidden", "Hidden"),
+        ],
+        string="Apps Sidebar",
+        default="expanded",
+        required=True,
+    )
+
     @property
     def SELF_READABLE_FIELDS(self):
-        return super().SELF_READABLE_FIELDS + ["tweak_color_scheme"]
+        return super().SELF_READABLE_FIELDS + [
+            "tweak_color_scheme",
+            "tweak_apps_sidebar_mode",
+        ]
 
     @property
     def SELF_WRITEABLE_FIELDS(self):
-        return super().SELF_WRITEABLE_FIELDS + ["tweak_color_scheme"]
+        return super().SELF_WRITEABLE_FIELDS + [
+            "tweak_color_scheme",
+            "tweak_apps_sidebar_mode",
+        ]
 
     def action_tweak_set_color_scheme(self, scheme):
         """Write Color scheme User Shell Pref and request full webclient reload."""

@@ -65,6 +65,7 @@ class IrHttp(models.AbstractModel):
                 data["tweak_brand_tokens"] = company._tweak_brand_token_map()
         if self.env.user and not self.env.user._is_public():
             result["tweak_color_scheme"] = self.color_scheme()
+            result["tweak_apps_sidebar_mode"] = self.env.user.tweak_apps_sidebar_mode
         return result
 
     @classmethod
