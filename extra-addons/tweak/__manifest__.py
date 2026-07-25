@@ -25,6 +25,7 @@
         ],
         "web.assets_backend": [
             "tweak/static/src/scss/tokens.scss",
+            "tweak/static/src/scss/fonts.scss",
             "tweak/static/src/webclient/color_scheme/color_scheme_menu.js",
         ],
         "web.assets_web_dark": [

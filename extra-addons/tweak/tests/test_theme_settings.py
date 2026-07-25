@@ -168,3 +168,31 @@ class TestTweakThemeSettingsApplyRule(TransactionCase):
             IrHttpModel._tweak_resolve_paint_company = original
         self.assertFalse(action)
         self.assertEqual(company_b.tweak_primary_light, "#6366F1")
+
+
+@tagged("post_install", "-at_install")
+class TestTweakFontAllowlist(TransactionCase):
+    def test_font_allowlist_files_exist(self):
+        import os
+        from odoo.modules.module import get_module_path
+        root = get_module_path("tweak")
+        families = [
+            "inter", "roboto", "open_sans", "source_sans_3", "ibm_plex_sans",
+            "lato", "nunito_sans", "merriweather", "lora", "source_serif_4",
+            "jetbrains_mono", "fira_code", "source_code_pro", "ibm_plex_mono",
+        ]
+        for family in families:
+            folder = os.path.join(root, "static", "fonts", family)
+            self.assertTrue(os.path.isdir(folder), f"Missing font folder {family}")
+            files = os.listdir(folder)
+            self.assertTrue(any(f.endswith(".woff2") for f in files), f"No woff2 in {family}")
+            self.assertTrue(
+                any(f.upper().startswith("LICENSE") or f.upper().endswith("LICENSE") or "OFL" in f.upper() or "LICENSE" in f.upper() for f in files)
+                or any(f.lower() in ("license.txt", "license.md", "ofl.txt", "apache-2.0.txt") for f in files),
+                f"Missing license file in {family}",
+            )
+
+    def test_fonts_scss_registered(self):
+        asset_paths = self.env["ir.asset"]._get_asset_paths("web.assets_backend", {})
+        paths = [entry[0] for entry in asset_paths]
+        self.assertIn("/tweak/static/src/scss/fonts.scss", paths)
