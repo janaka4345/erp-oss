@@ -37,3 +37,69 @@ class TestTweakThemeSettingsForm(TransactionCase):
         })
         settings.execute()
         self.assertEqual(company.tweak_primary_light, "#112233")
+
+
+@tagged("post_install", "-at_install")
+class TestTweakThemeSettingsResets(TransactionCase):
+    def setUp(self):
+        super().setUp()
+        self.company = self.env.company
+        png = b"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"
+        self.company.write({
+            "tweak_primary_light": "#000001",
+            "tweak_primary_dark": "#000002",
+            "tweak_brand_light": "#000003",
+            "tweak_brand_dark": "#000004",
+            "tweak_destructive_light": "#000005",
+            "tweak_destructive_dark": "#000006",
+            "tweak_background_light": "#000007",
+            "tweak_background_dark": "#000008",
+            "tweak_surface_light": "#000009",
+            "tweak_surface_dark": "#00000A",
+            "tweak_foreground_light": "#00000B",
+            "tweak_foreground_dark": "#00000C",
+            "tweak_sidebar_light": "#00000D",
+            "tweak_sidebar_dark": "#00000E",
+            "tweak_font_sans": "roboto",
+            "tweak_font_serif": "lora",
+            "tweak_font_mono": "fira_code",
+            "tweak_density": "spacious",
+            "tweak_corner_radius": 20,
+            "logo": png,
+            "tweak_favicon": png,
+            "tweak_home_background": png,
+        })
+        self.settings = self.env["res.config.settings"].create({
+            "company_id": self.company.id,
+        })
+
+    def test_reset_colors_restores_corporate_modern_pairs(self):
+        self.settings.action_tweak_reset_colors()
+        self.assertEqual(self.company.tweak_primary_light, "#6366F1")
+        self.assertEqual(self.company.tweak_primary_dark, "#818CF8")
+        self.assertEqual(self.company.tweak_brand_light, "#6366F1")
+        self.assertEqual(self.company.tweak_brand_dark, "#818CF8")
+        self.assertEqual(self.company.tweak_destructive_light, "#EF4444")
+        self.assertEqual(self.company.tweak_destructive_dark, "#EF4444")
+        self.assertEqual(self.company.tweak_background_light, "#F8FAFC")
+        self.assertEqual(self.company.tweak_background_dark, "#0F172A")
+        self.assertEqual(self.company.tweak_surface_light, "#FFFFFF")
+        self.assertEqual(self.company.tweak_surface_dark, "#1E293B")
+        self.assertEqual(self.company.tweak_foreground_light, "#1E293B")
+        self.assertEqual(self.company.tweak_foreground_dark, "#E2E8F0")
+        self.assertEqual(self.company.tweak_sidebar_light, "#F3F4F6")
+        self.assertEqual(self.company.tweak_sidebar_dark, "#1E293B")
+
+    def test_reset_images_clears_favicon_and_home_bg_leaves_logo(self):
+        self.settings.action_tweak_reset_images()
+        self.assertFalse(self.company.tweak_favicon)
+        self.assertFalse(self.company.tweak_home_background)
+        self.assertTrue(self.company.logo)
+
+    def test_reset_layout_restores_fonts_density_radius(self):
+        self.settings.action_tweak_reset_layout()
+        self.assertEqual(self.company.tweak_font_sans, "inter")
+        self.assertEqual(self.company.tweak_font_serif, "merriweather")
+        self.assertEqual(self.company.tweak_font_mono, "jetbrains_mono")
+        self.assertEqual(self.company.tweak_density, "comfortable")
+        self.assertEqual(self.company.tweak_corner_radius, 8)
