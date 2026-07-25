@@ -40,6 +40,36 @@ class TestTweakCompanyThemeFields(TransactionCase):
             "surface", "foreground", "sidebar",
         })
 
+    def test_null_token_fields_fall_back_to_corporate_modern(self):
+        """Pre-existing companies keep NULL Char columns after -i/-u; paint must not use black/white."""
+        company = self.env["res.company"].create({"name": "Null Token Co"})
+        company.write({
+            "tweak_primary_light": False,
+            "tweak_primary_dark": False,
+            "tweak_brand_light": False,
+            "tweak_brand_dark": False,
+            "tweak_destructive_light": False,
+            "tweak_destructive_dark": False,
+            "tweak_background_light": False,
+            "tweak_background_dark": False,
+            "tweak_surface_light": False,
+            "tweak_surface_dark": False,
+            "tweak_foreground_light": False,
+            "tweak_foreground_dark": False,
+            "tweak_sidebar_light": False,
+            "tweak_sidebar_dark": False,
+        })
+        token_map = company._tweak_brand_token_map()
+        self.assertEqual(token_map["primary"]["light"], "#6366F1")
+        self.assertEqual(token_map["primary"]["dark"], "#818CF8")
+        self.assertEqual(token_map["brand"]["light"], "#6366F1")
+        self.assertEqual(token_map["surface"]["light"], "#FFFFFF")
+        css = company._tweak_root_css(scheme="light")
+        self.assertIn("--tweak-primary-light: #6366F1;", css)
+        self.assertIn("--tweak-primary-dark: #818CF8;", css)
+        self.assertNotIn("--tweak-primary-light: #000000;", css)
+        self.assertNotIn("--tweak-primary-dark: #FFFFFF;", css)
+
     def test_root_css_emits_pairs_and_light_live_aliases(self):
         company = self.env["res.company"].create({
             "name": "CSS Co",

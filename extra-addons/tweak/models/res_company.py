@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import fields, models
 
 TWEAK_BRAND_TOKEN_KEYS = (
     "primary",
@@ -9,6 +9,18 @@ TWEAK_BRAND_TOKEN_KEYS = (
     "foreground",
     "sidebar",
 )
+
+# Corporate Modern defaults — also used when Char columns are NULL on
+# pre-existing companies after module install/upgrade (field default= does not backfill).
+TWEAK_BRAND_TOKEN_DEFAULTS = {
+    "primary": {"light": "#6366F1", "dark": "#818CF8"},
+    "brand": {"light": "#6366F1", "dark": "#818CF8"},
+    "destructive": {"light": "#EF4444", "dark": "#EF4444"},
+    "background": {"light": "#F8FAFC", "dark": "#0F172A"},
+    "surface": {"light": "#FFFFFF", "dark": "#1E293B"},
+    "foreground": {"light": "#1E293B", "dark": "#E2E8F0"},
+    "sidebar": {"light": "#F3F4F6", "dark": "#1E293B"},
+}
 
 TWEAK_DENSITY_PX = {
     "compact": 12,
@@ -60,20 +72,32 @@ TWEAK_FONT_MONO_SELECTION = [
 class ResCompany(models.Model):
     _inherit = "res.company"
 
-    tweak_primary_light = fields.Char(default="#6366F1")
-    tweak_primary_dark = fields.Char(default="#818CF8")
-    tweak_brand_light = fields.Char(default="#6366F1")
-    tweak_brand_dark = fields.Char(default="#818CF8")
-    tweak_destructive_light = fields.Char(default="#EF4444")
-    tweak_destructive_dark = fields.Char(default="#EF4444")
-    tweak_background_light = fields.Char(default="#F8FAFC")
-    tweak_background_dark = fields.Char(default="#0F172A")
-    tweak_surface_light = fields.Char(default="#FFFFFF")
-    tweak_surface_dark = fields.Char(default="#1E293B")
-    tweak_foreground_light = fields.Char(default="#1E293B")
-    tweak_foreground_dark = fields.Char(default="#E2E8F0")
-    tweak_sidebar_light = fields.Char(default="#F3F4F6")
-    tweak_sidebar_dark = fields.Char(default="#1E293B")
+    tweak_primary_light = fields.Char(default=TWEAK_BRAND_TOKEN_DEFAULTS["primary"]["light"])
+    tweak_primary_dark = fields.Char(default=TWEAK_BRAND_TOKEN_DEFAULTS["primary"]["dark"])
+    tweak_brand_light = fields.Char(default=TWEAK_BRAND_TOKEN_DEFAULTS["brand"]["light"])
+    tweak_brand_dark = fields.Char(default=TWEAK_BRAND_TOKEN_DEFAULTS["brand"]["dark"])
+    tweak_destructive_light = fields.Char(
+        default=TWEAK_BRAND_TOKEN_DEFAULTS["destructive"]["light"]
+    )
+    tweak_destructive_dark = fields.Char(
+        default=TWEAK_BRAND_TOKEN_DEFAULTS["destructive"]["dark"]
+    )
+    tweak_background_light = fields.Char(
+        default=TWEAK_BRAND_TOKEN_DEFAULTS["background"]["light"]
+    )
+    tweak_background_dark = fields.Char(
+        default=TWEAK_BRAND_TOKEN_DEFAULTS["background"]["dark"]
+    )
+    tweak_surface_light = fields.Char(default=TWEAK_BRAND_TOKEN_DEFAULTS["surface"]["light"])
+    tweak_surface_dark = fields.Char(default=TWEAK_BRAND_TOKEN_DEFAULTS["surface"]["dark"])
+    tweak_foreground_light = fields.Char(
+        default=TWEAK_BRAND_TOKEN_DEFAULTS["foreground"]["light"]
+    )
+    tweak_foreground_dark = fields.Char(
+        default=TWEAK_BRAND_TOKEN_DEFAULTS["foreground"]["dark"]
+    )
+    tweak_sidebar_light = fields.Char(default=TWEAK_BRAND_TOKEN_DEFAULTS["sidebar"]["light"])
+    tweak_sidebar_dark = fields.Char(default=TWEAK_BRAND_TOKEN_DEFAULTS["sidebar"]["dark"])
 
     tweak_density = fields.Selection(
         [
@@ -116,8 +140,14 @@ class ResCompany(models.Model):
         self.ensure_one()
         return {
             key: {
-                "light": getattr(self, f"tweak_{key}_light") or "#000000",
-                "dark": getattr(self, f"tweak_{key}_dark") or "#FFFFFF",
+                "light": (
+                    getattr(self, f"tweak_{key}_light")
+                    or TWEAK_BRAND_TOKEN_DEFAULTS[key]["light"]
+                ),
+                "dark": (
+                    getattr(self, f"tweak_{key}_dark")
+                    or TWEAK_BRAND_TOKEN_DEFAULTS[key]["dark"]
+                ),
             }
             for key in TWEAK_BRAND_TOKEN_KEYS
         }
@@ -128,8 +158,14 @@ class ResCompany(models.Model):
         scheme = "dark" if scheme == "dark" else "light"
         lines = [":root {"]
         for key in TWEAK_BRAND_TOKEN_KEYS:
-            light = getattr(self, f"tweak_{key}_light") or "#000000"
-            dark = getattr(self, f"tweak_{key}_dark") or "#FFFFFF"
+            light = (
+                getattr(self, f"tweak_{key}_light")
+                or TWEAK_BRAND_TOKEN_DEFAULTS[key]["light"]
+            )
+            dark = (
+                getattr(self, f"tweak_{key}_dark")
+                or TWEAK_BRAND_TOKEN_DEFAULTS[key]["dark"]
+            )
             lines.append(f"  --tweak-{key}-light: {light};")
             lines.append(f"  --tweak-{key}-dark: {dark};")
         for key in TWEAK_BRAND_TOKEN_KEYS:
