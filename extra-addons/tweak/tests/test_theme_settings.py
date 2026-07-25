@@ -196,3 +196,11 @@ class TestTweakFontAllowlist(TransactionCase):
         asset_paths = self.env["ir.asset"]._get_asset_paths("web.assets_backend", {})
         paths = [entry[0] for entry in asset_paths]
         self.assertIn("/tweak/static/src/scss/fonts.scss", paths)
+
+    def test_theme_settings_menu_asset_registered(self):
+        asset_paths = self.env["ir.asset"]._get_asset_paths("web.assets_backend", {})
+        paths = [entry[0] for entry in asset_paths]
+        self.assertIn(
+            "/tweak/static/src/webclient/theme_settings/theme_settings_menu.js",
+            paths,
+        )
