@@ -1,2 +1,3 @@
 from . import test_scaffold
 from . import test_brand_token_paint
+from . import test_color_scheme
