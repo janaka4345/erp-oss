@@ -11,7 +11,15 @@
     "depends": ["web"],
     "excludes": ["web_enterprise"],
     "data": [],
-    "assets": {},
+    "assets": {
+        "web._assets_primary_variables": [
+            (
+                "before",
+                "web/static/src/scss/primary_variables.scss",
+                "tweak/static/src/scss/primary_variables.scss",
+            ),
+        ],
+    },
     "installable": True,
     "application": False,
     "auto_install": False,

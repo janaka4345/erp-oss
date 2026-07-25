@@ -1,0 +1,25 @@
+///
+/// Tweak layer-1 light bake (Corporate Modern).
+/// Loaded BEFORE web/static/src/scss/primary_variables.scss so stock
+/// `!default` assignments keep these values.
+/// Brand Token runtime CSS vars are ticket 02 — do not add them here.
+///
+
+// Brand / Primary (Signal)
+$o-community-color: #6366F1;
+$o-brand-odoo: #6366F1;
+$o-brand-primary: #6366F1;
+
+// Destructive
+$o-danger: #EF4444;
+
+// Gray ladder → paper background via secondary $o-webclient-background-color
+$o-gray-100: #F8FAFC;
+$o-gray-200: #E5E7EB;
+$o-gray-300: #D1D5DB;
+$o-gray-600: #6B7280;
+$o-gray-900: #1E293B;
+
+// Surface + ink (primary_variables !default consumers)
+$o-view-background-color: #FFFFFF;
+$o-main-text-color: #1E293B;
