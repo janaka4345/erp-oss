@@ -26,6 +26,13 @@
             "tweak/static/src/scss/tokens.scss",
             "tweak/static/src/webclient/color_scheme/color_scheme_menu.js",
         ],
+        "web.assets_web_dark": [
+            (
+                "before",
+                "web/static/src/scss/primary_variables.scss",
+                "tweak/static/src/scss/primary_variables.dark.scss",
+            ),
+        ],
     },
     "installable": True,
     "application": False,

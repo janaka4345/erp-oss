@@ -46,6 +46,15 @@ class TestTweakColorSchemeField(TransactionCase):
         user.with_user(user).write({"tweak_color_scheme": "light"})
         self.assertEqual(user.tweak_color_scheme, "light")
 
+    def test_dark_primary_variables_registered(self):
+        asset_paths = self.env["ir.asset"]._get_asset_paths("web.assets_web_dark", {})
+        paths = [entry[0] for entry in asset_paths]
+        self.assertIn(
+            "/tweak/static/src/scss/primary_variables.dark.scss",
+            paths,
+            "Expected Tweak dark primary variables on web.assets_web_dark",
+        )
+
 
 @tagged("post_install", "-at_install")
 class TestTweakColorSchemeHttp(HttpCase):
