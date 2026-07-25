@@ -103,3 +103,68 @@ class TestTweakThemeSettingsResets(TransactionCase):
         self.assertEqual(self.company.tweak_font_mono, "jetbrains_mono")
         self.assertEqual(self.company.tweak_density, "comfortable")
         self.assertEqual(self.company.tweak_corner_radius, 8)
+
+
+@tagged("post_install", "-at_install")
+class TestTweakThemeSettingsApplyRule(TransactionCase):
+    def test_execute_reloads_when_settings_company_is_active(self):
+        company = self.env.company
+        settings = self.env["res.config.settings"].create({
+            "company_id": company.id,
+            "tweak_primary_light": "#ABCDEF",
+        })
+        action = settings.execute()
+        self.assertTrue(
+            isinstance(action, dict) and action.get("tag") == "reload",
+            "Save must full-reload when Settings company is the paint company",
+        )
+        self.assertEqual(company.tweak_primary_light, "#ABCDEF")
+
+    def test_execute_persist_only_when_settings_company_not_active(self):
+        company_a = self.env.company
+        company_b = self.env["res.company"].create({
+            "name": "Other Settings Co",
+            "tweak_primary_light": "#010101",
+        })
+        user = self.env.user
+        user.write({"company_ids": [Command.link(company_b.id)]})
+        settings = self.env["res.config.settings"].create({
+            "company_id": company_b.id,
+            "tweak_primary_light": "#020202",
+        })
+        # Force paint company == A (recordset patch does not stick across env lookups)
+        IrHttpModel = type(self.env["ir.http"])
+        original = IrHttpModel._tweak_resolve_paint_company
+
+        def _paint_a(self_http, user=None, cids_cookie=None):
+            return company_a
+
+        IrHttpModel._tweak_resolve_paint_company = _paint_a
+        try:
+            action = settings.execute()
+        finally:
+            IrHttpModel._tweak_resolve_paint_company = original
+        self.assertFalse(
+            action,
+            "Save must persist-only (no reload) when Settings company != active",
+        )
+        self.assertEqual(company_b.tweak_primary_light, "#020202")
+        self.assertNotEqual(company_a.tweak_primary_light, "#020202")
+
+    def test_reset_colors_follow_same_apply_rule(self):
+        company_a = self.env.company
+        company_b = self.env["res.company"].create({"name": "Reset Other"})
+        settings = self.env["res.config.settings"].create({"company_id": company_b.id})
+        IrHttpModel = type(self.env["ir.http"])
+        original = IrHttpModel._tweak_resolve_paint_company
+
+        def _paint_a(self_http, user=None, cids_cookie=None):
+            return company_a
+
+        IrHttpModel._tweak_resolve_paint_company = _paint_a
+        try:
+            action = settings.action_tweak_reset_colors()
+        finally:
+            IrHttpModel._tweak_resolve_paint_company = original
+        self.assertFalse(action)
+        self.assertEqual(company_b.tweak_primary_light, "#6366F1")
