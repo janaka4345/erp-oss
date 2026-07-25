@@ -35,11 +35,18 @@ class TestTweakLoginBranding(HttpCase):
         response = self.url_open("/web/login")
         self.assertEqual(response.status_code, 200)
         html = response.text
-        self.assertIn(
-            f"/web/image/res.company/{company.id}/tweak_favicon",
-            html,
-        )
+        favicon_url = f"/web/image/res.company/{company.id}/tweak_favicon"
+        self.assertIn(favicon_url, html)
         self.assertIn('rel="shortcut icon"', html)
+
+        favicon_response = self.url_open(favicon_url)
+        self.assertEqual(favicon_response.status_code, 200)
+        content_type = favicon_response.headers.get("Content-Type", "")
+        self.assertTrue(
+            content_type.startswith("image/") or favicon_response.content.startswith(b"\x89PNG"),
+            f"Expected image response, got Content-Type={content_type!r} "
+            f"body_prefix={favicon_response.content[:8]!r}",
+        )
 
     def test_login_branding_updates_on_next_full_load(self):
         company = self.env.company
