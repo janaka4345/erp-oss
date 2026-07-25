@@ -23,6 +23,17 @@ class TestTweakLoginBranding(HttpCase):
         self.assertIn("oe_login_form", html)
         self.assertIn('name="login"', html)
 
+    def test_login_brand_scss_registered_on_frontend_assets(self):
+        # Manifest assets are not persisted as ir.asset rows in Odoo 19;
+        # resolve the live bundle path list instead (paths use a leading /).
+        asset_paths = self.env["ir.asset"]._get_asset_paths("web.assets_frontend", {})
+        paths = [entry[0] for entry in asset_paths]
+        self.assertIn(
+            "/tweak/static/src/login/login_brand.scss",
+            paths,
+            "Expected login_brand.scss on web.assets_frontend",
+        )
+
     def test_login_favicon_uses_company_binary_when_set(self):
         company = self.env.company
         # Minimal PNG 1x1
