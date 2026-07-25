@@ -13,7 +13,7 @@
 - [x] Preferences exposes Apps Sidebar mode alongside Color scheme
 - [x] Below `md`, Apps Sidebar is hidden/unmounted (no dual mobile sidebars); at/above `md` mode applies
 - [x] Sidebar paints from active-company Brand Tokens / Density / Corner radius and follows Color scheme
-- [x] Manual/tour check against Soft SaaS dock prototype B
+- [ ] Manual/tour check against Soft SaaS dock prototype B
 
 ## Parent
 
@@ -22,3 +22,4 @@
 ## Comments
 
 - 2026-07-25: Soft SaaS Apps Sidebar + mode pref per plan docs/superpowers/plans/2026-07-25-tweak-ticket-06-apps-sidebar.md.
+- 2026-07-25: Manual/visual prototype-B checklist still outstanding (suite + bundle smoke only); uncheck that AC until a browser tour is run.
