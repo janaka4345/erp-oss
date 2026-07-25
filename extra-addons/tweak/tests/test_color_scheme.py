@@ -1,7 +1,4 @@
 from odoo.tests import TransactionCase, HttpCase, tagged, new_test_user
-from odoo import Command
-import json
-from uuid import uuid4
 
 
 @tagged("post_install", "-at_install")
@@ -104,6 +101,6 @@ class TestTweakColorSchemeHttp(HttpCase):
         self.assertIn('color_scheme', html)  # rendering context still present via assets gate
         # Dark CSS bundle selected when color_scheme == dark
         self.assertTrue(
-            "assets_web_dark" in html or "web.assets_web_dark" in html or "dark" in html,
+            "assets_web_dark" in html or "web.assets_web_dark" in html,
             "Expected dark asset path markers in bootstrap HTML",
         )
