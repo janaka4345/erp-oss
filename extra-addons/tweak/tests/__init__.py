@@ -6,3 +6,4 @@ from . import test_login_branding
 from . import test_apps_sidebar_pref
 from . import test_home_operator
 from . import test_theme_settings_preview
+from . import test_view_polish
