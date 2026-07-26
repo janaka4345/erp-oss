@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tweak.ThemeSettingsPreview">
+        <aside class="o_tweak_preview_rail" aria-label="Theme Settings Preview">
+            <div class="o_tweak_preview_card">
+                <div class="o_tweak_preview_card_head">
+                    <h3>Preview</h3>
+                    <span class="o_tweak_preview_hint">Draft only — live shell unchanged</span>
+                </div>
+                <div class="o_tweak_preview_toolbar" role="toolbar">
+                    <div class="o_tweak_preview_seg" role="group" aria-label="Preview scene">
+                        <button type="button"
+                                t-att-class="{ 'is-on': isInapp }"
+                                t-on-click="() => this.setScene('inapp')">In-app</button>
+                        <button type="button"
+                                t-att-class="{ 'is-on': isHome }"
+                                t-on-click="() => this.setScene('home')">Home</button>
+                    </div>
+                    <div class="o_tweak_preview_seg" role="group" aria-label="Preview Color scheme">
+                        <button type="button"
+                                t-att-class="{ 'is-on': state.scheme === 'light' }"
+                                t-on-click="() => this.setScheme('light')">Light</button>
+                        <button type="button"
+                                t-att-class="{ 'is-on': state.scheme === 'dark' }"
+                                t-on-click="() => this.setScheme('dark')">Dark</button>
+                    </div>
+                </div>
+                <div class="o_tweak_preview_viewport">
+                    <div class="o_tweak_preview_root" t-ref="previewRoot"
+                         t-att-data-scheme="state.scheme"
+                         t-att-data-scene="state.scene">
+                        <div t-if="isInapp" class="o_tweak_preview_scene o_tweak_preview_inapp">
+                            <div class="o_tweak_preview_inapp_shell">
+                                <aside class="o_tweak_preview_side" aria-hidden="true">
+                                    <div class="o_tweak_preview_side_brand">
+                                        <span class="o_tweak_preview_side_mark"/>
+                                        <span class="o_tweak_preview_side_name">Company</span>
+                                    </div>
+                                    <div class="o_tweak_preview_side_app is-on">App</div>
+                                    <div class="o_tweak_preview_side_app">App</div>
+                                    <div class="o_tweak_preview_side_app">App</div>
+                                </aside>
+                                <div class="o_tweak_preview_inapp_main">
+                                    <div class="o_tweak_preview_inapp_nav"/>
+                                    <div class="o_tweak_preview_inapp_cp"/>
+                                    <div class="o_tweak_preview_stub">
+                                        <img src="/tweak/static/src/webclient/theme_settings/screen_stub.png"
+                                             alt=""
+                                             class="o_tweak_preview_stub_img"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div t-if="isHome" class="o_tweak_preview_scene o_tweak_preview_home">
+                            <div class="o_tweak_preview_home_bar"/>
+                            <div class="o_tweak_preview_home_grid">
+                                <span class="o_tweak_preview_plaque"/><span class="o_tweak_preview_plaque"/>
+                                <span class="o_tweak_preview_plaque"/><span class="o_tweak_preview_plaque"/>
+                                <span class="o_tweak_preview_plaque"/><span class="o_tweak_preview_plaque"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </t>
+</templates>

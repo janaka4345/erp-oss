@@ -1,0 +1,253 @@
+// Soft dock card rail — prototype variant B
+.app[data-key="tweak_backend_theme"],
+.app_settings_block[data-key="tweak_backend_theme"],
+.o_tweak_theme_settings_app {
+    position: relative;
+}
+
+.o_tweak_preview_rail {
+    --o-tweak-preview-rail-w: 50dvw;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    width: min(var(--o-tweak-preview-rail-w), 560px);
+    max-height: calc(100dvh - 96px);
+    margin-left: auto;
+    z-index: 2;
+    padding: 12px 12px 12px 0;
+    box-sizing: border-box;
+}
+
+// Place rail beside settings blocks on wide Theme Settings app content
+.o_tweak_theme_settings_app,
+.app[name="tweak_backend_theme"],
+div[data-key="tweak_backend_theme"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-start;
+
+    > .o_settings_container,
+    > .settings,
+    > .app_settings_block,
+    > .o_setting_box,
+    > .o_tweak_settings_fields {
+        flex: 1 1 280px;
+        min-width: 0;
+    }
+
+    > .o_tweak_preview_rail {
+        flex: 0 0 min(50dvw, 560px);
+    }
+}
+
+.o_tweak_preview_card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    max-height: calc(100dvh - 120px);
+    background: var(--tweak-surface, #ffffff);
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+}
+
+.o_tweak_preview_card_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    h3 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+    }
+}
+
+.o_tweak_preview_hint {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.o_tweak_preview_toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+}
+
+.o_tweak_preview_seg {
+    display: inline-flex;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    overflow: hidden;
+
+    button {
+        appearance: none;
+        border: 0;
+        background: var(--tweak-surface, #fff);
+        color: #6b7280;
+        padding: 6px 10px;
+        font-size: 11px;
+        cursor: pointer;
+
+        &.is-on {
+            background: color-mix(in srgb, var(--tweak-primary, #6366f1) 12%, #fff);
+            color: var(--tweak-foreground, #1e293b);
+            font-weight: 600;
+        }
+
+        + button {
+            border-left: 1px solid #d1d5db;
+        }
+    }
+}
+
+.o_tweak_preview_viewport {
+    flex: 1;
+    min-height: 280px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+.o_tweak_preview_root {
+    height: 100%;
+    min-height: 280px;
+    background: var(--tweak-background, #f8fafc);
+    color: var(--tweak-foreground, #1e293b);
+    font-family: var(--tweak-font-sans, Inter, sans-serif);
+}
+
+.o_tweak_preview_scene {
+    height: 100%;
+}
+
+.o_tweak_preview_inapp_shell {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    height: 100%;
+    min-height: 280px;
+}
+
+.o_tweak_preview_side {
+    background: linear-gradient(
+        180deg,
+        var(--tweak-background, #f8fafc) 0%,
+        var(--tweak-sidebar, #f3f4f6) 40px
+    );
+    border-right: 1px solid #d1d5db;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.o_tweak_preview_side_brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.o_tweak_preview_side_mark {
+    width: 18px;
+    height: 18px;
+    border-radius: calc(var(--tweak-radius, 8px) * 0.5);
+    background: var(--tweak-primary, #6366f1);
+}
+
+.o_tweak_preview_side_name {
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_tweak_preview_side_app {
+    font-size: 10px;
+    padding: 6px;
+    border-radius: var(--tweak-radius, 8px);
+    background: transparent;
+
+    &.is-on {
+        background: var(--tweak-primary, #6366f1);
+        color: #fff;
+    }
+}
+
+.o_tweak_preview_inapp_main {
+    display: grid;
+    grid-template-rows: 28px 28px 1fr;
+    min-width: 0;
+    background: var(--tweak-background, #f8fafc);
+}
+
+.o_tweak_preview_inapp_nav {
+    background: var(--tweak-surface, #fff);
+    border-bottom: 1px solid #d1d5db;
+}
+
+.o_tweak_preview_inapp_cp {
+    background: var(--tweak-surface, #fff);
+    border-bottom: 1px solid #d1d5db;
+}
+
+.o_tweak_preview_stub {
+    padding: 8px;
+    overflow: hidden;
+}
+
+.o_tweak_preview_stub_img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: calc(var(--tweak-radius, 8px) * 0.5);
+    opacity: 0.9;
+}
+
+.o_tweak_preview_home_bar {
+    height: 28px;
+    background: var(--tweak-brand, var(--tweak-primary, #6366f1));
+}
+
+.o_tweak_preview_home_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 16px;
+}
+
+.o_tweak_preview_plaque {
+    display: block;
+    height: 48px;
+    border-radius: var(--tweak-radius, 8px);
+    background: color-mix(in srgb, var(--tweak-surface, #fff) 72%, transparent);
+    border: 1px solid rgba(30, 41, 59, 0.08);
+    box-shadow: inset 0 2px 0 0 color-mix(in srgb, var(--tweak-primary, #6366f1) 35%, transparent);
+}
+
+// Narrow: collapse rail above Save (stack full width before field blocks)
+@media (max-width: 991.98px) {
+    .o_tweak_theme_settings_app,
+    .app[name="tweak_backend_theme"],
+    div[data-key="tweak_backend_theme"] {
+        flex-direction: column;
+    }
+
+    .o_tweak_preview_rail {
+        order: -1;
+        width: 100%;
+        flex-basis: auto;
+        max-height: none;
+        position: sticky;
+        top: 0;
+        padding: 0 0 12px;
+    }
+}

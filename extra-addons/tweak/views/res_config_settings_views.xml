@@ -6,7 +6,8 @@
         <field name="inherit_id" ref="base.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
-                <app string="Backend Theme" name="tweak_backend_theme">
+                <app string="Backend Theme" name="tweak_backend_theme" class="o_tweak_theme_settings_app">
+                    <widget name="tweak_theme_preview"/>
                     <block title="Identity" name="tweak_identity">
                         <setting string="Logo" help="Company logo used in the shell and login">
                             <field name="tweak_logo" widget="image" class="ml16" options="{'size': [90, 90]}"/>
