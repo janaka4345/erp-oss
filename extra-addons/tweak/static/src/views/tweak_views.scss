@@ -1,0 +1,255 @@
+///
+/// Tweak layer-3 curated view Soft SaaS continuity.
+/// Consumes live --tweak-* from tickets 02/03. Do not assign Brand Token hex
+/// into $o-* here. No per-widget redesign; no deep chart chrome.
+///
+
+.o_web_client {
+    // Shared continuity surface for action chrome
+    .o_control_panel,
+    .o_cp_top,
+    .o_cp_bottom {
+        background: var(--tweak-surface, #ffffff);
+        color: var(--tweak-foreground, #1e293b);
+        border-color: #d1d5db;
+    }
+
+    .o_control_panel {
+        padding-block: calc(var(--tweak-density, 16px) * 0.5);
+        gap: calc(var(--tweak-density, 16px) * 0.5);
+    }
+
+    .o_control_panel .btn-primary,
+    .o_control_panel .btn.btn-primary {
+        background: var(--tweak-primary, #6366f1);
+        border-color: var(--tweak-primary, #6366f1);
+        border-radius: var(--tweak-radius, 8px);
+    }
+
+    .o_control_panel .btn-secondary,
+    .o_control_panel .btn.btn-secondary {
+        border-radius: var(--tweak-radius, 8px);
+        color: var(--tweak-foreground, #1e293b);
+        border-color: #d1d5db;
+        background: var(--tweak-surface, #ffffff);
+    }
+
+    .o_searchview,
+    .o_searchview .o_searchview_input_container {
+        background: var(--tweak-surface, #ffffff);
+        border-color: #d1d5db;
+        border-radius: var(--tweak-radius, 8px);
+        color: var(--tweak-foreground, #1e293b);
+    }
+
+    .o_searchview {
+        padding: calc(var(--tweak-density, 16px) * 0.25)
+            calc(var(--tweak-density, 16px) * 0.5);
+    }
+
+    .o_searchview_facet {
+        border-radius: calc(var(--tweak-radius, 8px) * 0.75);
+        background: color-mix(in srgb, var(--tweak-primary, #6366f1) 10%, #fff);
+        border-color: color-mix(in srgb, var(--tweak-primary, #6366f1) 25%, #d1d5db);
+    }
+
+    // ——— List ———
+    .o_list_view,
+    .o_list_renderer {
+        background: var(--tweak-background, #f8fafc);
+        color: var(--tweak-foreground, #1e293b);
+    }
+
+    .o_list_renderer .o_list_table {
+        --o-tweak-row-pad: calc(var(--tweak-density, 16px) * 0.5);
+
+        thead th {
+            background: var(--tweak-surface, #ffffff);
+            color: var(--tweak-foreground, #1e293b);
+            border-bottom: 1px solid #d1d5db;
+            padding-top: var(--o-tweak-row-pad);
+            padding-bottom: var(--o-tweak-row-pad);
+        }
+
+        tbody tr {
+            background: var(--tweak-surface, #ffffff);
+
+            td {
+                border-color: #e5e7eb;
+                padding-top: var(--o-tweak-row-pad);
+                padding-bottom: var(--o-tweak-row-pad);
+            }
+
+            &:hover td {
+                background: color-mix(in srgb, var(--tweak-sidebar, #f3f4f6) 70%, #fff);
+            }
+
+            &.o_row_selected td,
+            &.table-active td {
+                background: color-mix(in srgb, var(--tweak-primary, #6366f1) 10%, #fff);
+            }
+        }
+    }
+
+    // ——— Form ———
+    .o_form_view {
+        background: var(--tweak-background, #f8fafc);
+        color: var(--tweak-foreground, #1e293b);
+
+        .o_form_sheet_bg {
+            background: var(--tweak-background, #f8fafc);
+        }
+
+        .o_form_sheet {
+            background: var(--tweak-surface, #ffffff);
+            border: 1px solid #d1d5db;
+            border-radius: var(--tweak-radius, 8px);
+            padding: var(--tweak-density, 16px);
+            box-shadow: 0 8px 20px rgba(30, 41, 59, 0.04);
+        }
+
+        .o_notebook {
+            .nav-tabs {
+                border-bottom-color: #d1d5db;
+
+                .nav-link {
+                    color: #6b7280;
+                    border-radius: var(--tweak-radius, 8px) var(--tweak-radius, 8px) 0 0;
+
+                    &.active {
+                        color: var(--tweak-foreground, #1e293b);
+                        border-color: #d1d5db #d1d5db var(--tweak-surface, #fff);
+                        background: var(--tweak-surface, #ffffff);
+                    }
+                }
+            }
+        }
+
+        .o_field_widget input,
+        .o_field_widget textarea,
+        .o_field_widget .o_input,
+        .o_field_widget .o-autocomplete--input {
+            border-radius: calc(var(--tweak-radius, 8px) * 0.75);
+            border-color: #d1d5db;
+            background: var(--tweak-surface, #ffffff);
+            color: var(--tweak-foreground, #1e293b);
+        }
+
+        .o_inner_group {
+            row-gap: calc(var(--tweak-density, 16px) * 0.5);
+        }
+    }
+
+    // ——— Kanban ———
+    .o_kanban_view,
+    .o_kanban_renderer {
+        background: var(--tweak-background, #f8fafc);
+        color: var(--tweak-foreground, #1e293b);
+    }
+
+    .o_kanban_record {
+        background: var(--tweak-surface, #ffffff);
+        border: 1px solid #d1d5db;
+        border-radius: var(--tweak-radius, 8px);
+        box-shadow: 0 4px 12px rgba(30, 41, 59, 0.04);
+        padding: calc(var(--tweak-density, 16px) * 0.75);
+        margin-bottom: calc(var(--tweak-density, 16px) * 0.5);
+
+        &:hover {
+            border-color: color-mix(in srgb, var(--tweak-primary, #6366f1) 35%, #d1d5db);
+        }
+    }
+
+    .o_kanban_group {
+        .o_kanban_header {
+            color: var(--tweak-foreground, #1e293b);
+            padding-block: calc(var(--tweak-density, 16px) * 0.5);
+        }
+    }
+
+    // ——— Search panel (where present) ———
+    .o_search_panel {
+        background: var(--tweak-sidebar, #f3f4f6);
+        border-right: 1px solid #d1d5db;
+        color: var(--tweak-foreground, #1e293b);
+
+        .o_search_panel_section_header {
+            font-family: var(--tweak-font-mono, "JetBrains Mono", ui-monospace, monospace);
+            font-size: 11px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #6b7280;
+        }
+
+        .o_search_panel_category_value,
+        .o_search_panel_filter_value {
+            border-radius: calc(var(--tweak-radius, 8px) * 0.75);
+            padding: calc(var(--tweak-density, 16px) * 0.35)
+                calc(var(--tweak-density, 16px) * 0.5);
+
+            &.active,
+            &:hover {
+                background: color-mix(in srgb, var(--tweak-primary, #6366f1) 12%, #fff);
+            }
+        }
+    }
+
+    // ——— Chatter (tokens + density/radius only — no MuK-depth redesign) ———
+    .o-mail-Chatter,
+    .o-mail-Form-chatter {
+        background: var(--tweak-background, #f8fafc);
+        color: var(--tweak-foreground, #1e293b);
+        border-color: #d1d5db;
+    }
+
+    .o-mail-Chatter-top,
+    .o-mail-Chatter-fixedPanel {
+        background: var(--tweak-surface, #ffffff);
+        border-color: #d1d5db;
+    }
+
+    .o-mail-Message,
+    .o-mail-Composer {
+        border-radius: var(--tweak-radius, 8px);
+    }
+
+    .o-mail-Composer {
+        background: var(--tweak-surface, #ffffff);
+        border: 1px solid #d1d5db;
+        padding: calc(var(--tweak-density, 16px) * 0.5);
+    }
+
+    // ——— Dialogs (material depth only) ———
+    .modal-content,
+    .o_dialog .modal-content {
+        background: var(--tweak-surface, #ffffff);
+        color: var(--tweak-foreground, #1e293b);
+        border: 1px solid #d1d5db;
+        border-radius: var(--tweak-radius, 8px);
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    .modal-header,
+    .modal-footer {
+        border-color: #d1d5db;
+        padding: calc(var(--tweak-density, 16px) * 0.75)
+            var(--tweak-density, 16px);
+    }
+
+    .modal-body {
+        padding: var(--tweak-density, 16px);
+    }
+
+    .modal-footer .btn-primary {
+        background: var(--tweak-primary, #6366f1);
+        border-color: var(--tweak-primary, #6366f1);
+        border-radius: var(--tweak-radius, 8px);
+    }
+
+    .modal-footer .btn-secondary {
+        border-radius: var(--tweak-radius, 8px);
+    }
+}
+
+// Calendar / graph / pivot / gantt: intentionally no dedicated rules —
+// they inherit only what shared :root --tweak-* already reaches.

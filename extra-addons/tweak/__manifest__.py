@@ -44,6 +44,7 @@
             "tweak/static/src/webclient/home/navbar.js",
             "tweak/static/src/webclient/home/navbar.xml",
             "tweak/static/src/webclient/home/home.scss",
+            "tweak/static/src/views/tweak_views.scss",
         ],
         "web.assets_web_dark": [
             (
