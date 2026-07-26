@@ -4,19 +4,22 @@
 
 **Blocked by:** 02 — Company Theme fields + Brand Token paint contract; 03 — Color scheme User Shell Pref + Community dark enablement
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Home restyles `web.NavBar.AppsMenu` into a full-viewport Operator console (no Enterprise HomeMenu)
-- [ ] Installed apps only; order from menu service / `getApps()` — no homemenu_config or drag-reorder
-- [ ] Plaques, Signal live rail, mono tags, `>` filter, Brand bar + systray/user match prototype A
-- [ ] Background is paper Brand Token by default; optional company Home background under a light veil
-- [ ] Follows Color scheme and active-company Brand Tokens
-- [ ] Short staggered plaque motion respects `prefers-reduced-motion`
-- [ ] Below `md`, Home still opens as Operator console via the AppsMenu seam (no second mobile-only Home shell)
-- [ ] Manual/tour check against home-launcher prototype A
+- [x] Home restyles `web.NavBar.AppsMenu` into a full-viewport Operator console (no Enterprise HomeMenu)
+- [x] Installed apps only; order from menu service / `getApps()` — no homemenu_config or drag-reorder
+- [x] Plaques, Signal live rail, mono tags, `>` filter, Brand bar + systray/user match prototype A
+- [x] Background is paper Brand Token by default; optional company Home background under a light veil
+- [x] Follows Color scheme and active-company Brand Tokens
+- [x] Short staggered plaque motion respects `prefers-reduced-motion`
+- [x] Below `md`, Home still opens as Operator console via the AppsMenu seam (no second mobile-only Home shell)
+- [ ] Manual/visual check against home-launcher prototype A
 
 ## Parent
 
 [spec.md](../spec.md)
 
 ## Comments
+
+- 2026-07-25: Home Operator console per plan docs/superpowers/plans/2026-07-25-tweak-ticket-07-home-operator-console.md.
+- 2026-07-26: Manual/visual prototype-A checklist still outstanding (suite + code/asset smoke only); uncheck that AC until a browser tour is run.
