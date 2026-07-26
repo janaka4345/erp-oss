@@ -51,6 +51,9 @@
         "web.assets_frontend": [
             "tweak/static/src/login/login_brand.scss",
         ],
+        "web.assets_tests": [
+            "tweak/static/tests/tours/home_operator_console_tour.js",
+        ],
     },
     "installable": True,
     "application": False,

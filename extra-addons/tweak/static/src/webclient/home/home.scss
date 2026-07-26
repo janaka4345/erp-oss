@@ -297,8 +297,32 @@
     }
 }
 
-// Keep real NavBar systray visible above Home overlay when open
+// Desktop: keep real NavBar systray reachable above the Home overlay.
 body.o_tweak_home_open .o_main_navbar .o_menu_systray {
     position: relative;
     z-index: 2100;
+}
+
+// isSmall / below md: full-viewport console owns dismiss (Brand-bar × + Escape).
+// Do not elevate systray above the console — it sits on the brand-bar right and
+// covers the close control. Close Home first, then use navbar systray/user.
+@include media-breakpoint-down(md) {
+    body.o_tweak_home_open .o_main_navbar .o_menu_systray {
+        z-index: auto;
+    }
+
+    .o_tweak_home_mobile .o_tweak_home_brandbar {
+        // Within the console stacking context, keep the dismiss chrome on top
+        // of plaque/content paint.
+        position: relative;
+        z-index: 3;
+    }
+
+    .o_tweak_home_close {
+        // Clear hit target; avoid systray-sized icons stealing the corner.
+        min-width: 2rem;
+        min-height: 2rem;
+        display: inline-grid;
+        place-items: center;
+    }
 }

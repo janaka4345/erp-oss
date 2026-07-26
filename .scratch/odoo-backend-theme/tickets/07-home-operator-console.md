@@ -13,7 +13,7 @@
 - [x] Follows Color scheme and active-company Brand Tokens
 - [x] Short staggered plaque motion respects `prefers-reduced-motion`
 - [x] Below `md`, Home still opens as Operator console via the AppsMenu seam (no second mobile-only Home shell)
-- [ ] Manual/visual check against home-launcher prototype A
+- [x] Manual/visual check against home-launcher prototype A
 
 ## Parent
 
@@ -23,3 +23,4 @@
 
 - 2026-07-25: Home Operator console per plan docs/superpowers/plans/2026-07-25-tweak-ticket-07-home-operator-console.md.
 - 2026-07-26: Manual/visual prototype-A checklist still outstanding (suite + code/asset smoke only); uncheck that AC until a browser tour is run.
+- 2026-07-26: Prototype-A checklist verified on Windows Chrome CDP (`:9222`) against `tweak_test` @8072 — desktop Operator console (plaques/tags/`>` filter/`--tweak-primary`), Escape dismiss; isSmall Sidebar mount with Brand-bar × not covered (`elementFromPoint` hit close; systray `z-index: auto` below md). Also added automated tours + mobile systray stacking fix.

@@ -129,3 +129,59 @@ class TestTweakHomeOperator(HttpCase):
             js,
             "Mobile Content must dismiss on Escape via onClose",
         )
+
+    def test_mobile_systray_does_not_cover_home_close(self):
+        """Below md, systray must not sit above Brand-bar × (desktop elevation stays)."""
+        import os
+
+        from odoo.modules.module import get_module_path
+
+        path = os.path.join(
+            get_module_path("tweak"),
+            "static/src/webclient/home/home.scss",
+        )
+        with open(path, encoding="utf-8") as handle:
+            scss = handle.read()
+        self.assertIn(
+            "media-breakpoint-down(md)",
+            scss,
+            "Home SCSS must special-case isSmall / below-md systray stacking",
+        )
+        # Desktop elevation retained
+        self.assertIn(
+            "body.o_tweak_home_open .o_main_navbar .o_menu_systray",
+            scss,
+        )
+        self.assertIn("z-index: 2100", scss)
+        # Mobile undoes elevation so × remains reachable
+        mobile_block = scss.split("media-breakpoint-down(md)", 1)[1]
+        self.assertIn(
+            "z-index: auto",
+            mobile_block,
+            "Below md, systray z-index must reset so console/× wins",
+        )
+
+    def test_home_operator_console_desktop_tour(self):
+        """Prototype-A desktop checklist (plan Step 7) via browser tour."""
+        self.start_tour(
+            "/odoo",
+            "tweak_home_operator_console_desktop",
+            login="admin",
+            timeout=120,
+        )
+
+
+@tagged("post_install", "-at_install")
+class TestTweakHomeOperatorMobile(HttpCase):
+    """isSmall viewport — Operator console on AppsMenu.Sidebar + uncovered ×."""
+
+    browser_size = "390x844"
+    touch_enabled = True
+
+    def test_home_operator_console_mobile_tour(self):
+        self.start_tour(
+            "/odoo",
+            "tweak_home_operator_console_mobile",
+            login="admin",
+            timeout=120,
+        )
