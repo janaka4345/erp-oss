@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tweak.NavBar.AppsMenu"
+       t-inherit="web.NavBar.AppsMenu"
+       t-inherit-mode="extension">
+        <!-- Desktop: replace stock Dropdown with HomeAppsMenu Operator console -->
+        <xpath expr="//div[hasclass('o_navbar_apps_menu')]/Dropdown" position="replace">
+            <HomeAppsMenu menuClass="'o_tweak_home_dropdown'">
+                <button data-hotkey="h" title="Home Menu" class="o_tweak_home_toggle">
+                    <i class="oi oi-apps"/>
+                </button>
+                <t t-set-slot="content">
+                    <!-- Content component: OWL slots compile in NavBar scope -->
+                    <HomeAppsMenuContent/>
+                </t>
+            </HomeAppsMenu>
+        </xpath>
+    </t>
+
+    <!-- Mobile All Apps list: Operator console class on sidebar apps ul -->
+    <t t-name="tweak.NavBar.AppsMenu.Sidebar"
+       t-inherit="web.NavBar.AppsMenu.Sidebar"
+       t-inherit-mode="extension">
+        <xpath expr="//ul[hasclass('list-unstyled')]" position="attributes">
+            <attribute name="class" add="o_tweak_home_mobile_apps" separator=" "/>
+        </xpath>
+    </t>
+</templates>

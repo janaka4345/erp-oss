@@ -35,6 +35,11 @@
             "tweak/static/src/webclient/apps_sidebar/webclient.js",
             "tweak/static/src/webclient/apps_sidebar/webclient.xml",
             "tweak/static/src/webclient/apps_sidebar/webclient.scss",
+            "tweak/static/src/webclient/home/home_apps_menu.js",
+            "tweak/static/src/webclient/home/home_apps_menu.xml",
+            "tweak/static/src/webclient/home/navbar.js",
+            "tweak/static/src/webclient/home/navbar.xml",
+            "tweak/static/src/webclient/home/home.scss",
         ],
         "web.assets_web_dark": [
             (

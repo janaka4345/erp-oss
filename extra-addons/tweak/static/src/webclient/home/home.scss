@@ -1,0 +1,284 @@
+.o_tweak_home_dropdown,
+.o-dropdown--menu.o_tweak_home_menu,
+.o-dropdown--menu:has(.o_tweak_home) {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    z-index: 2000;
+    background: transparent;
+}
+
+.o_tweak_home {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    color: var(--tweak-foreground, #1e293b);
+    background: var(--tweak-background, #f8fafc);
+
+    &.o_tweak_home_has_company_bg {
+        background-image:
+            linear-gradient(
+                180deg,
+                color-mix(in srgb, var(--tweak-background, #f8fafc) 88%, transparent),
+                color-mix(in srgb, var(--tweak-background, #f8fafc) 92%, transparent)
+            ),
+            var(--tweak-home-company-bg);
+        background-size: cover;
+        background-position: center;
+    }
+}
+
+.o_tweak_home_brandbar {
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: var(--tweak-brand, var(--tweak-primary, #6366f1));
+    color: #fff;
+    z-index: 2;
+}
+
+.o_tweak_home_brandbar_left,
+.o_tweak_home_brandbar_right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.o_tweak_home_brand_mark {
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    font-family: var(--tweak-font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.o_tweak_home_brand_title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.o_tweak_home_brand_sep {
+    opacity: 0.55;
+    font-weight: 400;
+    margin: 0 6px;
+}
+
+.o_tweak_home_brandbar_hint {
+    font-family: var(--tweak-font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+.o_tweak_home_body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.o_tweak_home_inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 24px 120px;
+}
+
+.o_tweak_home_command {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto 36px;
+    padding: 12px 14px;
+    border-radius: var(--tweak-radius, 8px);
+    background: var(--tweak-surface, #ffffff);
+    border: 1px solid #d1d5db;
+    box-shadow: 0 8px 20px rgba(30, 41, 59, 0.04);
+    font-family: var(--tweak-font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 13px;
+
+    &:focus-within {
+        border-color: var(--tweak-primary, #6366f1);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--tweak-primary, #6366f1) 15%, transparent);
+    }
+}
+
+.o_tweak_home_command_prompt {
+    color: var(--tweak-primary, #6366f1);
+    font-weight: 600;
+    user-select: none;
+}
+
+.o_tweak_home_command_input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    color: var(--tweak-foreground, #1e293b);
+    min-width: 0;
+
+    &::placeholder {
+        color: #6b7280;
+    }
+}
+
+.o_tweak_home_meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+    padding: 0 4px;
+    font-family: var(--tweak-font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 11px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.o_tweak_home_grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 28px 12px;
+    justify-items: center;
+}
+
+@media (max-width: 900px) {
+    .o_tweak_home_grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .o_tweak_home_grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.o_tweak_home_tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-align: center;
+
+    &:focus-visible {
+        outline: 2px solid var(--tweak-primary, #6366f1);
+        outline-offset: 4px;
+        border-radius: 6px;
+    }
+
+    &:hover .o_tweak_home_plaque {
+        transform: translateY(-2px);
+        box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.95) inset,
+            0 14px 28px color-mix(in srgb, var(--tweak-primary, #6366f1) 12%, transparent);
+    }
+
+    &:hover .o_tweak_home_plaque::before {
+        opacity: 1;
+    }
+}
+
+.o_tweak_home_plaque {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    border-radius: var(--tweak-radius, 8px);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(30, 41, 59, 0.08);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9) inset,
+        0 10px 24px rgba(30, 41, 59, 0.06);
+    display: grid;
+    place-items: center;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 10px;
+        right: 10px;
+        height: 2px;
+        border-radius: 0 0 2px 2px;
+        background: var(--tweak-primary, #6366f1);
+        opacity: 0.35;
+        transition: opacity 0.14s ease;
+    }
+}
+
+.o_tweak_home_glyph {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.o_tweak_home_tag {
+    font-family: var(--tweak-font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--tweak-foreground, #1e293b);
+    max-width: 96px;
+    line-height: 1.25;
+}
+
+@keyframes o-tweak-home-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.o_tweak_home_rise {
+    animation: o-tweak-home-rise 0.38s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_tweak_home_rise {
+        animation: none !important;
+    }
+    .o_tweak_home_plaque,
+    .o_tweak_home_plaque::before {
+        transition: none !important;
+    }
+}
+
+// Keep real NavBar systray visible above Home overlay when open
+body.o_tweak_home_open .o_main_navbar .o_menu_systray {
+    position: relative;
+    z-index: 2100;
+}

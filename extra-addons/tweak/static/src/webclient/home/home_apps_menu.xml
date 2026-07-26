@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tweak.HomeAppsMenu.Content">
+        <div class="o_tweak_home"
+             t-att-class="{ 'o_tweak_home_has_company_bg': homeBackgroundUrl }"
+             t-attf-style="{{ homeBackgroundUrl ? ('--tweak-home-company-bg: url(' + homeBackgroundUrl + ')') : '' }}">
+            <header class="o_tweak_home_brandbar">
+                <div class="o_tweak_home_brandbar_left">
+                    <span class="o_tweak_home_brand_mark" aria-hidden="true">T</span>
+                    <span class="o_tweak_home_brand_title">
+                        <t t-esc="companyName"/>
+                        <span class="o_tweak_home_brand_sep">/</span>
+                        Home
+                    </span>
+                </div>
+                <div class="o_tweak_home_brandbar_right">
+                    <!-- Systray + user menu remain on the real NavBar behind/above;
+                         Brand bar mirrors product chrome; do not re-host systray here. -->
+                    <span class="o_tweak_home_brandbar_hint">Operator console</span>
+                </div>
+            </header>
+            <div class="o_tweak_home_body">
+                <div class="o_tweak_home_inner">
+                    <label class="o_tweak_home_command">
+                        <span class="o_tweak_home_command_prompt" aria-hidden="true">&gt;</span>
+                        <input type="search"
+                               class="o_tweak_home_command_input"
+                               placeholder="filter installed apps"
+                               t-att-value="state.filter"
+                               t-on-input="onFilterInput"
+                               autocomplete="off"/>
+                    </label>
+                    <div class="o_tweak_home_meta">
+                        <span>Installed</span>
+                        <span t-esc="filteredApps.length"/>
+                    </div>
+                    <ul class="o_tweak_home_grid" role="menu">
+                        <t t-foreach="filteredApps" t-as="app" t-key="app.id">
+                            <li class="o_tweak_home_grid_item o_tweak_home_rise"
+                                t-attf-style="animation-delay: {{ plaqueDelay(app_index) }}">
+                                <button type="button"
+                                        class="o_tweak_home_tile"
+                                        role="menuitem"
+                                        t-att-data-menu-xmlid="app.xmlid"
+                                        t-on-click="() => this.onSelectApp(app)">
+                                    <span class="o_tweak_home_plaque">
+                                        <img t-if="app.webIconData"
+                                             class="o_tweak_home_glyph"
+                                             t-att-src="app.webIconData"
+                                             alt=""/>
+                                        <img t-else=""
+                                             class="o_tweak_home_glyph"
+                                             src="/base/static/description/icon.png"
+                                             alt=""/>
+                                    </span>
+                                    <span class="o_tweak_home_tag" t-esc="app.name"/>
+                                </button>
+                            </li>
+                        </t>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

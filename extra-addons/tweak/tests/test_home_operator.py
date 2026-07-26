@@ -34,14 +34,15 @@ class TestTweakHomeOperator(HttpCase):
         self.assertTrue(allowed.get("has_tweak_home_background"))
 
     def test_home_assets_registered(self):
+        # Manifest assets are not persisted as ir.asset rows in Odoo 19;
+        # resolve the live bundle path list instead (paths use a leading /).
+        asset_paths = self.env["ir.asset"]._get_asset_paths("web.assets_backend", {})
+        paths = [entry[0] for entry in asset_paths]
         for path in (
-            "tweak/static/src/webclient/home/home_apps_menu.js",
-            "tweak/static/src/webclient/home/navbar.js",
+            "/tweak/static/src/webclient/home/home_apps_menu.js",
+            "/tweak/static/src/webclient/home/navbar.js",
         ):
-            assets = self.env["ir.asset"].search(
-                [("path", "=", path), ("bundle", "=", "web.assets_backend")]
-            )
-            self.assertTrue(assets, f"Expected {path} on web.assets_backend")
+            self.assertIn(path, paths, f"Expected {path} on web.assets_backend")
 
     def test_no_homemenu_config_model(self):
         self.assertNotIn(
