@@ -21,7 +21,7 @@ def build_preview_css_vars(data: dict, scheme: str) -> dict[str, str]:
     suffix = "dark" if scheme == "dark" else "light"
     out = {}
     for token in TOKEN_FIELDS:
-        key = f"tweak_color_{token}_{suffix}"
+        key = f"tweak_{token}_{suffix}"
         out[f"--tweak-{token}"] = data.get(key) or ""
     density = data.get("tweak_density") or "comfortable"
     out["--tweak-density"] = DENSITY_PX.get(density, "16px")

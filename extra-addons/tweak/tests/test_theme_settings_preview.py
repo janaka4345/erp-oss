@@ -7,8 +7,8 @@ from .test_preview_vars import build_preview_css_vars
 class TestTweakThemeSettingsPreview(TransactionCase):
     def test_preview_vars_use_draft_scheme_pair(self):
         data = {
-            "tweak_color_primary_light": "#6366F1",
-            "tweak_color_primary_dark": "#818CF8",
+            "tweak_primary_light": "#6366F1",
+            "tweak_primary_dark": "#818CF8",
             "tweak_density": "spacious",
             "tweak_corner_radius": 12,
             "tweak_font_sans": "Inter",
@@ -36,7 +36,7 @@ class TestTweakThemeSettingsPreview(TransactionCase):
         company = self.env.company
         before_primary = company.tweak_primary_light
         draft = {
-            "tweak_color_primary_light": "#112233",
+            "tweak_primary_light": "#112233",
             "tweak_density": "compact",
             "tweak_corner_radius": 0,
             "tweak_font_sans": "Inter",
