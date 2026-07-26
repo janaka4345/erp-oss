@@ -63,6 +63,7 @@ class IrHttp(models.AbstractModel):
             company = Company.browse(int(cid))
             if company.exists():
                 data["tweak_brand_tokens"] = company._tweak_brand_token_map()
+                data["has_tweak_home_background"] = bool(company.tweak_home_background)
         if self.env.user and not self.env.user._is_public():
             result["tweak_color_scheme"] = self.color_scheme()
             result["tweak_apps_sidebar_mode"] = self.env.user.tweak_apps_sidebar_mode
