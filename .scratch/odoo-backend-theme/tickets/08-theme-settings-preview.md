@@ -13,7 +13,7 @@
 - [x] Updates on draft changes (short debounce for hex typing) and after Resets; Save does not gate Preview
 - [x] Drafts never paint the live session shell (isolation from Brand Token paint contract)
 - [x] Tests lock Preview isolation: draft edits do not mutate user Color scheme or live company CSS vars
-- [x] Manual/tour check against theme-settings-preview prototype B
+- [ ] Manual/browser check against theme-settings-preview prototype B
 
 ## Parent
 
