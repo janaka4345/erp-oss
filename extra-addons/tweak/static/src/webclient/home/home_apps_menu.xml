@@ -17,6 +17,14 @@
                     <!-- Systray + user menu remain on the real NavBar behind/above;
                          Brand bar mirrors product chrome; do not re-host systray here. -->
                     <span class="o_tweak_home_brandbar_hint">Operator console</span>
+                    <!-- Mobile Sidebar seam: stock o_sidebar_close was dropped with
+                         o_app_menu_sidebar replace; restore an explicit dismiss. -->
+                    <button t-if="props.onClose"
+                            type="button"
+                            class="o_tweak_home_close oi oi-close btn border-0 bg-transparent text-reset p-1"
+                            aria-label="Close menu"
+                            title="Close menu"
+                            t-on-click.stop="onCloseClick"/>
                 </div>
             </header>
             <div class="o_tweak_home_body">

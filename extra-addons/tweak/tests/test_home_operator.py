@@ -76,8 +76,56 @@ class TestTweakHomeOperator(HttpCase):
             "Sidebar inherit must mount HomeAppsMenuContent",
         )
         self.assertIn("o_tweak_home_mobile", sidebar)
+        self.assertIn(
+            'onClose.bind="_closeAppMenuSidebar"',
+            sidebar,
+            "Mobile console must wire onClose to NavBar._closeAppMenuSidebar",
+        )
         self.assertNotIn(
             "o_tweak_home_mobile_apps",
             xml,
             "Dead class-only mobile hook must not remain",
+        )
+
+    def test_mobile_explicit_close_control(self):
+        """Brand-bar × must call onClose so mobile is not swipe/select-only."""
+        import os
+
+        from odoo.modules.module import get_module_path
+
+        base = get_module_path("tweak")
+        xml_path = os.path.join(
+            base, "static/src/webclient/home/home_apps_menu.xml"
+        )
+        js_path = os.path.join(
+            base, "static/src/webclient/home/home_apps_menu.js"
+        )
+        with open(xml_path, encoding="utf-8") as handle:
+            xml = handle.read()
+        with open(js_path, encoding="utf-8") as handle:
+            js = handle.read()
+        self.assertIn(
+            "o_tweak_home_close",
+            xml,
+            "Content template must expose Brand-bar close control",
+        )
+        self.assertIn(
+            't-if="props.onClose"',
+            xml,
+            "Close control is mobile-only (onClose prop from Sidebar)",
+        )
+        self.assertIn(
+            't-on-click.stop="onCloseClick"',
+            xml,
+            "Close button must invoke onCloseClick",
+        )
+        self.assertIn(
+            "onCloseClick()",
+            js,
+            "HomeAppsMenuContent must define onCloseClick → props.onClose",
+        )
+        self.assertIn(
+            'ev.key === "Escape"',
+            js,
+            "Mobile Content must dismiss on Escape via onClose",
         )

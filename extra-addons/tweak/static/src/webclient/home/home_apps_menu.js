@@ -60,6 +60,29 @@ export class HomeAppsMenuContent extends Component {
         useBus(this.env.bus, "ACTION_MANAGER:UI-UPDATED", () => {
             this.props.onClose?.();
         });
+
+        // Mobile: full-viewport console covers backdrop + apps toggle; Escape
+        // must dismiss via onClose → NavBar._closeAppMenuSidebar.
+        useEffect(
+            () => {
+                if (!this.props.onClose) {
+                    return;
+                }
+                const onKeydown = (ev) => {
+                    if (ev.key === "Escape") {
+                        this.props.onClose();
+                    }
+                };
+                document.addEventListener("keydown", onKeydown);
+                return () => document.removeEventListener("keydown", onKeydown);
+            },
+            () => [this.props.onClose]
+        );
+    }
+
+    /** Brand-bar × / Escape — mobile Sidebar only (desktop uses Dropdown close). */
+    onCloseClick() {
+        this.props.onClose?.();
     }
 
     get apps() {
