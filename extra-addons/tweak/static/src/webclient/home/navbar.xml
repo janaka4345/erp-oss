@@ -17,12 +17,17 @@
         </xpath>
     </t>
 
-    <!-- Mobile All Apps list: Operator console class on sidebar apps ul -->
+    <!-- Mobile isSmall: AppsMenu.Sidebar seam mounts the same Operator console -->
     <t t-name="tweak.NavBar.AppsMenu.Sidebar"
        t-inherit="web.NavBar.AppsMenu.Sidebar"
        t-inherit-mode="extension">
-        <xpath expr="//ul[hasclass('list-unstyled')]" position="attributes">
-            <attribute name="class" add="o_tweak_home_mobile_apps" separator=" "/>
+        <xpath expr="//div[hasclass('o_app_menu_sidebar')]" position="replace">
+            <div class="o_tweak_home_mobile position-fixed top-0 start-0 bottom-0 end-0"
+                 t-att-class="transition.className"
+                 t-on-touchstart.stop="_onSwipeStart"
+                 t-on-touchend.stop="_onSwipeEnd">
+                <HomeAppsMenuContent onClose.bind="_closeAppMenuSidebar"/>
+            </div>
         </xpath>
     </t>
 </templates>

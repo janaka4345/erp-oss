@@ -6,9 +6,9 @@ import { user } from "@web/core/user";
 import { url } from "@web/core/utils/urls";
 
 /**
- * AppsMenu Dropdown seam: full-viewport Operator console chrome.
- * Body class + close-on-action; content lives in HomeAppsMenuContent
- * because OWL slot markup is compiled in the NavBar parent scope.
+ * AppsMenu Dropdown seam (desktop): close-on-action.
+ * Content lives in HomeAppsMenuContent because OWL slot markup is
+ * compiled in the NavBar parent scope.
  */
 export class HomeAppsMenu extends Dropdown {
     setup() {
@@ -19,21 +19,16 @@ export class HomeAppsMenu extends Dropdown {
                 this.state.close();
             }
         });
-
-        useEffect(
-            (isOpen) => {
-                document.body.classList.toggle("o_tweak_home_open", Boolean(isOpen));
-                return () => document.body.classList.remove("o_tweak_home_open");
-            },
-            () => [this.state.isOpen]
-        );
     }
 }
 
 /** Operator console grid/filter — sole source of Home launcher behavior. */
 export class HomeAppsMenuContent extends Component {
     static template = "tweak.HomeAppsMenu.Content";
-    static props = {};
+    static props = {
+        /** Mobile Sidebar seam: NavBar `_closeAppMenuSidebar`. Desktop omits. */
+        onClose: { type: Function, optional: true },
+    };
 
     setup() {
         this.menuService = useService("menu");
@@ -52,6 +47,19 @@ export class HomeAppsMenuContent extends Component {
         } else {
             this.homeBackgroundUrl = null;
         }
+
+        // Mounted only while the console is open (Dropdown popover / Sidebar Transition).
+        useEffect(
+            () => {
+                document.body.classList.add("o_tweak_home_open");
+                return () => document.body.classList.remove("o_tweak_home_open");
+            },
+            () => []
+        );
+
+        useBus(this.env.bus, "ACTION_MANAGER:UI-UPDATED", () => {
+            this.props.onClose?.();
+        });
     }
 
     get apps() {
@@ -75,7 +83,11 @@ export class HomeAppsMenuContent extends Component {
     }
 
     onSelectApp(app) {
-        this.dropdown.close();
+        if (this.props.onClose) {
+            this.props.onClose();
+        } else {
+            this.dropdown.close();
+        }
         return this.menuService.selectMenu(app);
     }
 

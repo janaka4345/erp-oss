@@ -50,3 +50,34 @@ class TestTweakHomeOperator(HttpCase):
             self.env,
             "v1 Home order is menu-service only — no homemenu_config",
         )
+
+    def test_mobile_sidebar_mounts_operator_console(self):
+        """isSmall AppsMenu.Sidebar inherit must mount HomeAppsMenuContent (not class-only)."""
+        import os
+
+        from odoo.modules.module import get_module_path
+
+        path = os.path.join(
+            get_module_path("tweak"),
+            "static/src/webclient/home/navbar.xml",
+        )
+        self.assertTrue(os.path.isfile(path), "navbar.xml missing from tweak home assets")
+        with open(path, encoding="utf-8") as handle:
+            xml = handle.read()
+        self.assertIn(
+            't-inherit="web.NavBar.AppsMenu.Sidebar"',
+            xml,
+            "Mobile seam must inherit web.NavBar.AppsMenu.Sidebar",
+        )
+        sidebar = xml.split('t-inherit="web.NavBar.AppsMenu.Sidebar"', 1)[1]
+        self.assertIn(
+            "HomeAppsMenuContent",
+            sidebar,
+            "Sidebar inherit must mount HomeAppsMenuContent",
+        )
+        self.assertIn("o_tweak_home_mobile", sidebar)
+        self.assertNotIn(
+            "o_tweak_home_mobile_apps",
+            xml,
+            "Dead class-only mobile hook must not remain",
+        )

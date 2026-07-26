@@ -1,4 +1,5 @@
 .o_tweak_home_dropdown,
+.o_tweak_home_mobile,
 .o-dropdown--menu.o_tweak_home_menu,
 .o-dropdown--menu:has(.o_tweak_home) {
     position: fixed !important;
@@ -12,6 +13,8 @@
     border: 0 !important;
     border-radius: 0 !important;
     overflow: hidden !important;
+    // Kill stock burger sidebar slide; Operator console is full-viewport.
+    transform: none !important;
     z-index: 2000;
     background: transparent;
 }
