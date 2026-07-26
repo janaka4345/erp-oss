@@ -11,9 +11,9 @@ class TestTweakThemeSettingsPreview(TransactionCase):
             "tweak_primary_dark": "#818CF8",
             "tweak_density": "spacious",
             "tweak_corner_radius": 12,
-            "tweak_font_sans": "Inter",
-            "tweak_font_serif": "Merriweather",
-            "tweak_font_mono": "JetBrains Mono",
+            "tweak_font_sans": "inter",
+            "tweak_font_serif": "merriweather",
+            "tweak_font_mono": "jetbrains_mono",
         }
         light = build_preview_css_vars(data, "light")
         dark = build_preview_css_vars(data, "dark")
@@ -21,6 +21,7 @@ class TestTweakThemeSettingsPreview(TransactionCase):
         self.assertEqual(dark["--tweak-primary"], "#818CF8")
         self.assertEqual(light["--tweak-density"], "20px")
         self.assertEqual(light["--tweak-radius"], "12px")
+        self.assertIn("Inter", light["--tweak-font-sans"])
 
     def test_draft_preview_does_not_mutate_user_shell_prefs(self):
         user = self.env.user
@@ -39,9 +40,9 @@ class TestTweakThemeSettingsPreview(TransactionCase):
             "tweak_primary_light": "#112233",
             "tweak_density": "compact",
             "tweak_corner_radius": 0,
-            "tweak_font_sans": "Inter",
-            "tweak_font_serif": "Merriweather",
-            "tweak_font_mono": "JetBrains Mono",
+            "tweak_font_sans": "inter",
+            "tweak_font_serif": "merriweather",
+            "tweak_font_mono": "jetbrains_mono",
         }
         mapped = build_preview_css_vars(draft, "light")
         self.assertEqual(mapped["--tweak-primary"], "#112233")
